@@ -42,7 +42,8 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
 /* NAV */
 .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px var(--pad);
   background:rgba(7,6,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav .brand img{height:58px;width:auto}
+.nav .brand{flex-shrink:0}.nav .brand img{height:58px;width:auto;max-width:none}
+.nav ul a{white-space:nowrap}
 .nav ul{display:flex;gap:clamp(16px,2.2vw,36px);list-style:none}
 .nav ul a{text-decoration:none;font-weight:800;font-stretch:112%;text-transform:uppercase;font-size:18px;letter-spacing:.06em;position:relative}
 .nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:3px;background:var(--pink);transition:right .3s}
@@ -252,9 +253,13 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
 /* mobile action bar */
 .actionbar{display:none}
 
-@media (max-width:980px){
+@media (max-width:1180px){
   .nav ul{display:none}
   .menu-btn{display:inline-block}
+  .nav.menu-open ul{display:flex;position:fixed;inset:0;background:var(--ink);flex-direction:column;justify-content:center;padding:var(--pad);gap:8px;z-index:-1}
+  .nav.menu-open ul a{font-size:min(13vw,96px);font-stretch:125%;font-weight:900;letter-spacing:-.01em}
+}
+@media (max-width:980px){
   .nav .status{display:none}
   .nav.menu-open ul{display:flex;position:fixed;inset:0;background:var(--ink);flex-direction:column;justify-content:center;padding:var(--pad);gap:8px;z-index:-1}
   .nav.menu-open ul a{font-size:13vw;font-stretch:125%;font-weight:900;letter-spacing:-.01em}
