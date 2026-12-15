@@ -375,14 +375,13 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
       <div class="eyebrow">VICE Supply Co.</div>
       <h2 class="h2 wide">Wear your<br><span class="pink">vice.</span></h2>
     </div>
-    <button class="bag-btn" id="bagBtn">Bag <b id="bagCount">0</b></button>
+    <a class="bag-btn shop-link" href="#" target="_blank" rel="noopener" style="text-decoration:none">Full shop ↗</a>
   </div>
   <div class="products" id="products"></div>
   <div class="trust">
-    <span>Secure checkout by Stripe</span>
-    <span>Apple Pay and Google Pay</span>
-    <span>Ship anywhere or pick up at the bar</span>
-    <span>Card details never touch this site</span>
+    <span>The official VICE shop</span>
+    <span>Secure checkout through Fourthwall</span>
+    <span>Printed to order and shipped to your door</span>
   </div>
 </section>
 
@@ -455,33 +454,6 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
   <a href="#merch">Merch</a>
 </nav>
 
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" aria-label="Shopping bag">
-  <header><h3 class="wide">Your bag</h3><button class="x" id="closeBag" aria-label="Close bag">×</button></header>
-  <div class="lines" id="lines"></div>
-  <footer>
-    <div class="fulfil">
-      <label><input type="radio" name="ful" value="pickup" checked>Pick up at the bar</label>
-      <label><input type="radio" name="ful" value="ship">Ship it</label>
-    </div>
-    <div class="total"><span>Total</span><span id="total">$0</span></div>
-    <button class="checkout" id="checkout">Secure checkout</button>
-    <p class="secure-note">🔒 Payment runs on Stripe's encrypted checkout page.</p>
-  </footer>
-</aside>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true">
-  <div class="card">
-    <h3 class="wide">This is where Stripe takes over.</h3>
-    <p>On the live site, this button opens Stripe's secure checkout with the items in the bag.</p>
-    <ul>
-      <li>Cards, Apple Pay and Google Pay</li>
-      <li>Card numbers go straight to Stripe, never to this website</li>
-      <li>VICE gets the order by email and in the Stripe app</li>
-    </ul>
-    <button class="btn solid" id="closeModal" style="justify-content:center">Got it</button>
-  </div>
-</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -507,7 +479,9 @@ const VICES = [
   {t:"Open Mic",d:"Your five minutes start here.",m:"PHOTO 06 · First-timer at the mic"},
   {t:"Your Party",d:"Sections and buyouts for any occasion.",m:"PHOTO 07 · Group toast in a reserved section"},
 ];
-// Each product's "link" becomes its Stripe Payment Link when live.
+// Merch runs on VICE's existing Fourthwall shop (link in @ViceWorcester bio). Paste the shop URL here,
+// and optionally each product's own page URL in "link".
+const SHOP_URL = "https://www.instagram.com/viceworcester/"; // TODO: replace with the Fourthwall shop URL
 const PRODUCTS = [
   {id:"tee",n:"Triangle Tee",p:32,sizes:["S","M","L","XL","2XL"],bg:"#1b1424",tag:"Launch drop",link:""},
   {id:"hood",n:"Neon Hoodie",p:65,sizes:["S","M","L","XL","2XL"],bg:"#123036",tag:"Limited",link:""},
@@ -596,32 +570,16 @@ function paintHours(){
 }
 
 /* ---------- merch + bag ---------- */
-const bag=[]; const money=v=>"$"+v.toFixed(0);
+const money=v=>"$"+v.toFixed(0);
 (function(){
   const wrap=$("#products");
   PRODUCTS.forEach(p=>{const el=document.createElement("article");el.className="prod";
-    el.innerHTML=`<div class="img" style="--bg:${p.bg}">${p.tag?`<span class="tag">${p.tag}</span>`:""}<img src="assets/vice-logo.png" alt="${p.n} mockup"><span class="slot-tag" style="left:14px;bottom:14px;font-size:12px">PRODUCT PHOTO · 4:5 on plain wall</span></div>
+    el.innerHTML=`<div class="img" style="--bg:${p.bg}">${p.tag?`<span class="tag">${p.tag}</span>`:""}<img src="assets/vice-logo.png" alt="${p.n} mockup"><span class="slot-tag" style="left:14px;bottom:14px;font-size:12px">PRODUCT PHOTO · pulled from the Fourthwall shop</span></div>
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h3>${p.n}</h3><span class="price">${money(p.p)}</span></div>
-      <div class="sizes">${p.sizes.map((s,i)=>`<button class="${i===(p.sizes.length>2?1:0)?'sel':''}">${s}</button>`).join("")}</div>
-      <button class="add">Add to bag</button>`;
-    el.querySelectorAll(".sizes button").forEach(b=>b.onclick=()=>{el.querySelectorAll(".sizes button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel")});
-    el.querySelector(".add").onclick=()=>{const size=el.querySelector(".sizes .sel").textContent;
-      const f=bag.find(x=>x.id===p.id&&x.size===size); f?f.q++:bag.push({id:p.id,n:p.n,p:p.p,size,q:1}); paintBag(); toast(`${p.n} added`); };
+      <a class="add" href="${p.link||SHOP_URL}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Shop now ↗</a>`;
     wrap.appendChild(el);});
 })();
-function paintBag(){
-  $("#bagCount").textContent=bag.reduce((a,b)=>a+b.q,0);
-  const L=$("#lines");
-  L.innerHTML=bag.length?bag.map((b,i)=>`<div class="line"><div><strong>${b.n}</strong><br><small>${b.size}</small></div><div>${money(b.p*b.q)}</div>
-    <div class="q"><button data-i="${i}" data-d="-1">−</button>${b.q}<button data-i="${i}" data-d="1">+</button></div></div>`).join(""):`<p class="empty">Nothing here yet. Your vice is waiting.</p>`;
-  L.querySelectorAll(".q button").forEach(x=>x.onclick=()=>{const it=bag[x.dataset.i];it.q+=+x.dataset.d;if(it.q<1)bag.splice(x.dataset.i,1);paintBag()});
-  $("#total").textContent=money(bag.reduce((a,b)=>a+b.p*b.q,0));
-}
-const openBag=()=>document.body.classList.add("open-bag"), closeBag=()=>document.body.classList.remove("open-bag");
-$("#bagBtn").onclick=openBag; $("#closeBag").onclick=closeBag; $("#scrim").onclick=closeBag;
-$("#checkout").onclick=()=>{ if(!bag.length){toast("Add something first");return;} $("#modal").classList.add("show"); };
-$("#closeModal").onclick=()=>$("#modal").classList.remove("show");
-paintBag();
+document.querySelectorAll(".shop-link").forEach(a=>a.href=SHOP_URL);
 
 /* ---------- forms (demo) ---------- */
 document.querySelectorAll("form[data-demo]").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();

@@ -8,7 +8,7 @@ A one-page static site: plain HTML, CSS and JS, with no build step. Open `index.
 - **Pick your vice:** a giant type list. On desktop, hovering shows a photo or clip that follows the cursor. On phones, tapping shows it.
 - **This week:** the next 7 days, rolling forward automatically. Each event has a one-tap "+ Calendar" button that downloads an .ics file.
 - **The scene:** a photo and video wall. Every slot is labeled with the shot it needs.
-- **VICE Supply Co. merch:** a bag drawer, a choice of pickup at the bar or shipping, and secure checkout.
+- **VICE Supply Co. merch:** featured products that link to VICE's Fourthwall shop.
 - **Perform at VICE:** a talent application form. **Private events:** an inquiry form.
 - **Hours, address, directions, Instagram and email.** Also a sign-up for the text/email list.
 - **Phone action bar:** Directions, Tonight and Merch, pinned to the bottom of the screen.
@@ -31,11 +31,8 @@ All copy, events, products and prices are placeholders until the owner confirms 
 
 One busy night with a recent phone covers all of it. Shoot 4K at 30 fps, keep the lens clean and use the bar's own lighting.
 
-## Checkout (how merch payment works)
-The site never handles card numbers. Each product or the bag sends the buyer to a **hosted checkout**:
-- **Stripe Payment Links:** the simplest option. Make one link per product in the Stripe dashboard, then paste it into the product's `link` field. Stripe hosts the payment page.
-- **Shopify Starter ($5/mo):** use this if VICE wants inventory, variants and print-on-demand. Embed Buy Buttons in the merch section. Checkout happens on Shopify.
-- **Square Online checkout links:** use this if the bar already runs Square at the register, so that merch sales land in the same system.
+## Merch
+VICE already sells merch through **Fourthwall**, which handles printing, checkout and shipping. The site features a few products and links to that shop, so there's no separate cart or payment setup to maintain. To set it up, paste the shop URL into `SHOP_URL` at the top of the script, and optionally paste each product's page URL into its `link` field.
 
 ## Hosting
 - **The concept/demo** is fine on a public GitHub Pages repo. No secrets live in the code.
