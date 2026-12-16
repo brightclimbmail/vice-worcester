@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VICE Worcester | Cocktails, Music & Late Nights on Pleasant St</title>
-<meta name="description" content="VICE Worcester. Cocktails, live music and late nights at 27 Pleasant Street, Worcester, MA. Open Tue to Sun from 5 PM.">
+<title>VICE Worcester | A Queer Bar for Everyone on Pleasant St</title>
+<meta name="description" content="VICE Worcester. A queer bar for everyone. Cocktails and late nights at 27 Pleasant Street, Worcester, MA. Open Tue to Sun from 5 PM.">
 <meta name="theme-color" content="#07060b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -371,7 +371,7 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
 <section class="week" id="week">
   <div class="eyebrow">This week at VICE</div>
   <h2 class="h2 wide">Plan the<br>damage.</h2>
-  <p class="lede">Here's what's on this week. One tap puts a night in your calendar.</p>
+  <p class="lede">Doors open at 5, six nights a week. Follow @ViceWorcester for each night's lineup, and tap to put a night in your calendar.</p>
   <div class="rows" id="rows"></div>
 </section>
 
@@ -402,7 +402,7 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
   <div class="trust">
     <span>The official VICE shop</span>
     <span>Secure checkout through Fourthwall</span>
-    <span>Printed to order and shipped to your door</span>
+    <span>Shipped to your door</span>
   </div>
 </section>
 
@@ -411,7 +411,7 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
   <div class="a">
     <div class="eyebrow">Perform at VICE</div>
     <h2 class="wide">Get on<br>the stage.</h2>
-    <p>Bands, DJs, comics, poets, drag, open mic regulars. VICE is built on local talent. Send us what you do.</p>
+    <p>DJs, drag, bands, comics and more. Want a night at VICE? Send us what you do.</p>
     <form data-demo="performer">
       <div class="two"><input required placeholder="Name or act"><input required type="email" placeholder="Email"></div>
       <select required><option value="">What do you do?</option><option>Live band</option><option>DJ</option><option>Comedy</option><option>Spoken word</option><option>Drag or variety</option><option>Something else</option></select>
@@ -422,7 +422,7 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
   <div class="b" id="party">
     <div class="eyebrow">Private events</div>
     <h2 class="wide">Throw it<br>here.</h2>
-    <p>Birthdays, work parties, launches and buyouts. Tell us the night and the crowd, and we'll build the package.</p>
+    <p>Birthdays, work parties, launches and buyouts. Tell us the night and the crowd, and we'll get back to you.</p>
     <form data-demo="party">
       <div class="two"><input required placeholder="Your name"><input required type="email" placeholder="Email"></div>
       <div class="two"><input required type="date" aria-label="Date"><input type="number" min="10" placeholder="Guests"></div>
@@ -455,9 +455,8 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
 <section class="list">
   <div class="eyebrow" style="justify-content:center">The VICE list</div>
   <h2 class="h2 wide">First to<br>know.</h2>
-  <p class="lede" style="margin-inline:auto">Lineup drops, merch releases and the occasional free round. Texts only when it matters.</p>
-  <form data-demo="list"><input required placeholder="Mobile number or email"><button>I'm in</button></form>
-  <small>Message frequency varies. Reply STOP to opt out.</small>
+  <p class="lede" style="margin-inline:auto">Lineup news and merch drops, straight to your inbox.</p>
+  <form data-demo="list"><input required type="email" placeholder="Your email"><button>I'm in</button></form>
 </section>
 
 <footer class="site">
@@ -482,32 +481,26 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
 const TZ = "America/New_York";
 // 0=Sun … 6=Sat. open/close in 24h; close past midnight written as 24+ (e.g. 26 = 2 AM)
 const HOURS = {0:[17,24],1:null,2:[17,24],3:[17,24],4:[17,24],5:[17,26],6:[17,26]};
+const fmtHr=h=>{h=h%24;return h===0?"12 AM":h===12?"12 PM":h>12?`${h-12} PM`:`${h} AM`;};
 const DAYNAMES=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 // Sample weekly programming (replace with VICE's real lineup)
-const PROGRAM = {
-  0:{t:"Sunday Service",d:"Industry night. Hospitality crew gets the good pours.",s:17},
-  1:null,
-  2:{t:"Open Mic",d:"Sign up at the bar from 6. Five minutes, any talent.",s:19},
-  3:{t:"Vice Trivia",d:"Teams of six. Winners drink on the house.",s:20},
-  4:{t:"Live & Local",d:"Worcester bands on the VICE stage.",s:21},
-  5:{t:"Neon Fridays",d:"DJ from 10 till close. Dress loud.",s:22},
-  6:{t:"Vice Saturdays",d:"The big one. Guest DJ, late last call.",s:22}
-};
+// Real nights only: built from the opening hours. Add named events here when VICE confirms them.
+const PROGRAM = Object.fromEntries(Object.entries(HOURS).map(([d,h])=>[d,h?{t:`Open ${fmtHr(h[0])} to ${fmtHr(h[1])}`,d:"Seven Deadly Sins on the menu. Tonight's lineup on @ViceWorcester.",s:h[0]}:null]));
 const VICES = [
   {t:"Cocktails",d:"Seven Deadly Sins menu. Every sin is $12.",img:"drink",alt:"A cocktail held up in front of the neon sign"},
-  {t:"Live Music",d:"Local bands, every week.",img:"room",alt:"The room under pink and blue lights"},
   {t:"Late Nights",d:"Open till 2 on Fridays and Saturdays.",img:"neon",alt:"The neon VICE sign"},
-  {t:"Open Mic",d:"Your five minutes start here.",img:"pinkbar",alt:"The bar lit pink"},
-  {t:"Your Party",d:"Sections and buyouts for any occasion.",img:"bottles",alt:"Bottles on the back bar"},
+  {t:"The Scene",d:"A queer bar for everyone. Allies welcome.",img:"room",alt:"The room under pink and blue lights"},
+  {t:"The Bar",d:"Pull up a stool on Pleasant Street.",img:"pinkbar",alt:"The bar lit pink"},
+  {t:"Your Party",d:"Birthdays, work nights and buyouts. Ask us.",img:"bottles",alt:"Bottles on the back bar"},
 ];
 // Merch runs on VICE's existing Fourthwall shop (link in @ViceWorcester bio). Paste the shop URL here,
 // and optionally each product's own page URL in "link".
 const SHOP_URL = "https://www.instagram.com/viceworcester/"; // TODO: replace with the Fourthwall shop URL
 const PRODUCTS = [
-  {id:"tee",n:"Triangle Tee",p:32,sizes:["S","M","L","XL","2XL"],bg:"#1b1424",tag:"Launch drop",link:""},
-  {id:"hood",n:"Neon Hoodie",p:65,sizes:["S","M","L","XL","2XL"],bg:"#123036",tag:"Limited",link:""},
-  {id:"hat",n:"Vice Dad Hat",p:30,sizes:["One size"],bg:"#3a1033",link:""},
-  {id:"glass",n:"Pint Glass",p:14,sizes:["16 oz"],bg:"#16121f",link:""},
+  {id:"hood",n:"VICE Hoodie",bg:"#123036",link:""},
+  {id:"tee",n:"VICE Tee",bg:"#1b1424",link:""},
+  {id:"hat",n:"VICE Hat",bg:"#3a1033",link:""},
+  {id:"more",n:"New drops",bg:"#16121f",link:""},
 ];
 
 /* ---------- helpers ---------- */
@@ -576,9 +569,9 @@ function paintWeek(){
     const mon=dt.toLocaleString("en-US",{month:"short",timeZone:"UTC"});
     const r=document.createElement("div"); r.className="row"+(i===0?" today":"")+(ev?"":" closed");
     r.innerHTML=`<div class="day">${i===0?"Tonight":DAYNAMES[wd].slice(0,3)}<b>${d}</b>${mon}</div>
-      <div><h3>${ev?ev.t:"Closed"}${i===0&&ev?'<span class="tonight-badge">Tonight</span>':''}</h3><p>${ev?`${fmtH(ev.s)} · ${ev.d}`:"Even vices need a night off."}</p></div>
+      <div><h3>${ev?ev.t:"Closed"}${i===0&&ev?'<span class="tonight-badge">Tonight</span>':''}</h3><p>${ev?ev.d:"Even vices need a night off."}</p></div>
       <div>${ev?`<button class="cal">+ Calendar</button>`:""}</div>`;
-    if(ev) r.querySelector(".cal").onclick=()=>ics(ev.t,ev.d,y,mo,d,ev.s);
+    if(ev) r.querySelector(".cal").onclick=()=>ics("A night","Cocktails at VICE Worcester.",y,mo,d,ev.s);
     rows.appendChild(r);
   }
 }
@@ -597,7 +590,7 @@ const money=v=>"$"+v.toFixed(0);
   const wrap=$("#products");
   PRODUCTS.forEach(p=>{const el=document.createElement("article");el.className="prod";
     el.innerHTML=`<div class="img" style="--bg:${p.bg}">${p.tag?`<span class="tag">${p.tag}</span>`:""}<img src="assets/vice-logo.png" alt="${p.n}"></div>
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h3>${p.n}</h3><span class="price">${money(p.p)}</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h3>${p.n}</h3></div>
       <a class="add" href="${p.link||SHOP_URL}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Shop now ↗</a>`;
     wrap.appendChild(el);});
 })();
