@@ -249,6 +249,13 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
 .giant{font-size:31vw;line-height:.75;font-stretch:125%;font-weight:900;color:transparent;-webkit-text-stroke:2px rgba(246,243,248,.22);text-align:center;letter-spacing:-.04em;user-select:none}
 .foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-top:40px;color:var(--mute);font-size:17px}
 
+/* crowd */
+.crowd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(40px,6vw,80px)}
+.crowd-grid .ph{aspect-ratio:4/5;border-radius:4px}
+.crowd-grid .c-wide{grid-column:span 2;aspect-ratio:auto}
+.crowd-grid .ph img{object-position:center 30%}
+.crowd-grid .ph.photo:hover img{transform:scale(1.04);filter:saturate(1.2)}
+@media (max-width:980px){.crowd-grid{grid-template-columns:1fr 1fr;gap:10px}.crowd-grid .c-wide{grid-column:1/-1;aspect-ratio:3/2;order:-1}.crowd-grid .ph:last-child{display:none}}
 /* drinks menu */
 .sin-grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:clamp(40px,6vw,80px)}
 .sin-grid li{position:relative;border:2px solid var(--line);border-top:6px solid var(--sc);border-radius:6px;padding:26px 26px 30px;background:linear-gradient(180deg,color-mix(in srgb,var(--sc) 14%,transparent),transparent 70%)}
@@ -363,7 +370,7 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
     <li style="--sc:#ea3a83"><span class="sin">Pride</span><h3>Rainbow Vodka Soda</h3><p>Rhodium Vodka, soda and a rainbow sour candy ribbon</p><span class="price">$12</span></li>
     <li style="--sc:#ff4d5e"><span class="sin">Lust</span><h3>Midori Sour</h3><p>Rhodium Vodka, Midori, lemon and lime</p><span class="price">$12</span></li>
     <li style="--sc:#4dc4c2"><span class="sin">Sloth</span><h3>Blue Hawaiian</h3><p>Cruzan Rum, blue curaçao, toasted coconut, pineapple and soda</p><span class="price">$12</span></li>
-    <li style="--sc:#a66bff"><span class="sin">Wrath</span><h3>Violet Fog Gin &amp; Tonic</h3><p>McQueen &amp; The Violet Fog Gin and tonic</p><span class="price">$12</span></li>
+    <li style="--sc:#a66bff"><span class="sin">Wrath</span><h3>Empress Gin, Vodka &amp; Tonic</h3><p>Empress Gin, vodka and tonic</p><span class="price">$12</span></li>
   </ul>
 </section>
 
@@ -386,6 +393,23 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
     <div class="ph photo w4"><img src="assets/photos/neon.webp" srcset="assets/photos/neon-sm.webp 800w, assets/photos/neon.webp 1600w" sizes="(max-width:980px) 100vw, 60vw" alt="The neon VICE Worcester sign glowing pink and teal" loading="lazy" decoding="async"><span class="cap">The glow</span></div>
     <div class="ph photo w5"><img src="assets/photos/bottles.webp" srcset="assets/photos/bottles-sm.webp 800w, assets/photos/bottles.webp 1600w" sizes="(max-width:980px) 100vw, 60vw" alt="Bottles lined up on the lit back bar" loading="lazy" decoding="async"><span class="cap">Back bar</span></div>
     <div class="ph photo w6"><img src="assets/photos/sign-rainbow.webp" srcset="assets/photos/sign-rainbow-sm.webp 800w, assets/photos/sign-rainbow.webp 1600w" sizes="(max-width:980px) 100vw, 60vw" alt="Rainbow VICE sign above the front door" loading="lazy" decoding="async"><span class="cap">Allies welcome</span></div>
+  </div>
+</section>
+
+<!-- CROWD -->
+<section class="crowd" id="crowd">
+  <div class="eyebrow">The crowd</div>
+  <h2 class="h2 wide">Come as<br><span class="pink">you are.</span></h2>
+  <p class="lede">A queer bar for everyone. Allies welcome, but remember, you're a guest here.</p>
+  <div class="crowd-grid">
+    <div class="ph photo "><img src="assets/photos/crowd-mural.webp" srcset="assets/photos/crowd-mural-sm.webp 700w, assets/photos/crowd-mural.webp 1400w" sizes="(max-width:980px) 50vw, 33vw" alt="A guest in a red wig and sunglasses posing at the graffiti mural" loading="lazy" decoding="async"></div>
+    <div class="ph photo c-wide"><img src="assets/photos/crowd-bar.webp" srcset="assets/photos/crowd-bar-sm.webp 700w, assets/photos/crowd-bar.webp 1400w" sizes="(max-width:980px) 50vw, 33vw" alt="Friends crowding together at the bar" loading="lazy" decoding="async"></div>
+    <div class="ph photo "><img src="assets/photos/crowd-hoodie.webp" srcset="assets/photos/crowd-hoodie-sm.webp 700w, assets/photos/crowd-hoodie.webp 1400w" sizes="(max-width:980px) 50vw, 33vw" alt="Two guests smiling in front of the mural and the hanky code poster" loading="lazy" decoding="async"></div>
+    <div class="ph photo "><img src="assets/photos/crowd-hanky.webp" srcset="assets/photos/crowd-hanky-sm.webp 700w, assets/photos/crowd-hanky.webp 1400w" sizes="(max-width:980px) 50vw, 33vw" alt="A group posing with a performer by the hanky code poster" loading="lazy" decoding="async"></div>
+    <div class="ph photo "><img src="assets/photos/crowd-hall.webp" srcset="assets/photos/crowd-hall-sm.webp 700w, assets/photos/crowd-hall.webp 1400w" sizes="(max-width:980px) 50vw, 33vw" alt="Three friends in leather in the pink hallway, one in a cat-ear helmet" loading="lazy" decoding="async"></div>
+    <div class="ph photo "><img src="assets/photos/crowd-exit.webp" srcset="assets/photos/crowd-exit-sm.webp 700w, assets/photos/crowd-exit.webp 1400w" sizes="(max-width:980px) 50vw, 33vw" alt="Two friends under the exit sign, one in a rainbow kilt" loading="lazy" decoding="async"></div>
+    <div class="ph photo "><img src="assets/photos/crowd-bartender.webp" srcset="assets/photos/crowd-bartender-sm.webp 700w, assets/photos/crowd-bartender.webp 1400w" sizes="(max-width:980px) 50vw, 33vw" alt="A bartender posing behind the bar" loading="lazy" decoding="async"></div>
+    <div class="ph photo "><img src="assets/photos/crowd-blonde.webp" srcset="assets/photos/crowd-blonde-sm.webp 700w, assets/photos/crowd-blonde.webp 1400w" sizes="(max-width:980px) 50vw, 33vw" alt="A performer in a Santa hat and blonde curls" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
@@ -489,9 +513,9 @@ const PROGRAM = Object.fromEntries(Object.entries(HOURS).map(([d,h])=>[d,h?{t:`O
 const VICES = [
   {t:"Cocktails",d:"Seven Deadly Sins menu. Every sin is $12.",img:"drink",alt:"A cocktail held up in front of the neon sign"},
   {t:"Late Nights",d:"Open till 2 on Fridays and Saturdays.",img:"neon",alt:"The neon VICE sign"},
-  {t:"The Scene",d:"A queer bar for everyone. Allies welcome.",img:"room",alt:"The room under pink and blue lights"},
+  {t:"The Scene",d:"A queer bar for everyone. Allies welcome.",img:"crowd-hall",alt:"Friends in the pink hallway"},
   {t:"The Bar",d:"Pull up a stool on Pleasant Street.",img:"pinkbar",alt:"The bar lit pink"},
-  {t:"Your Party",d:"Birthdays, work nights and buyouts. Ask us.",img:"bottles",alt:"Bottles on the back bar"},
+  {t:"Your Party",d:"Birthdays, work nights and buyouts. Ask us.",img:"crowd-bar",alt:"Friends crowding together at the bar"},
 ];
 // Merch runs on VICE's existing Fourthwall shop (link in @ViceWorcester bio). Paste the shop URL here,
 // and optionally each product's own page URL in "link".
