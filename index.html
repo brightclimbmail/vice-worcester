@@ -111,7 +111,7 @@ section{position:relative;padding:clamp(80px,10vw,170px) var(--pad)}
 .vices button:hover .t,.vices button.on .t{color:transparent;-webkit-text-stroke:2px var(--pink);transform:translateX(18px)}
 .vices button:nth-child(odd):hover .t{-webkit-text-stroke-color:var(--teal)}
 .vices .m{display:none}
-.vices button.on + .m{display:block}
+.vices button.on + .m{display:block;aspect-ratio:4/5;max-width:420px;margin:0 0 24px}
 .cursor-media,.cursor-media.ph{position:fixed;left:0;top:0;width:min(28vw,420px);aspect-ratio:4/5;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-4deg);transition:opacity .25s,transform .25s;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%)}
 .cursor-media.show{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}
 
@@ -124,6 +124,13 @@ section{position:relative;padding:clamp(80px,10vw,170px) var(--pad)}
 .ph .lbl{position:relative;font-family:"Space Mono",monospace;font-size:15px;line-height:1.4;padding:10px 14px;background:rgba(7,6,11,.82);border:1px solid var(--line);border-radius:6px;max-width:85%}
 .ph .lbl b{display:block;color:var(--teal);font-size:13px;letter-spacing:.12em}
 .ph.vid .lbl b::before{content:"▶ ";color:var(--pink)}
+/* real photos */
+.ph.photo{background:#111}.ph.photo::before{display:none}
+.ph.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .4s}
+.wall .ph.photo:hover img{transform:scale(1.05);filter:saturate(1.2)}
+.ph .cap{position:absolute;left:12px;bottom:12px;font-family:"Space Mono",monospace;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;background:rgba(7,6,11,.78);border-left:3px solid var(--pink);border-radius:2px}
+.hero-photo{position:absolute;inset:0;z-index:-5;background:#07060b url("assets/photos/hero.webp") center 30%/cover no-repeat}
+.hero .sky{opacity:.82}
 
 /* WEEK */
 .week{background:var(--white);color:var(--ink)}
@@ -294,7 +301,7 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
 </head>
 <body>
 
-<div class="ribbon">Website concept for VICE Worcester by <b>Bright Climb</b>. Photos, video, events and merch shown here are placeholders.</div>
+<div class="ribbon">Website concept for VICE Worcester by <b>Bright Climb</b>. Photos are from VICE's launch shoot. Events and merch are placeholders.</div>
 
 <nav class="nav" id="nav">
   <a class="brand" href="#top" aria-label="VICE Worcester home"><img src="assets/vice-logo.png" alt="VICE Worcester"></a>
@@ -312,6 +319,7 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
 
 <!-- HERO -->
 <header class="hero" id="top">
+  <div class="hero-photo" aria-hidden="true"></div>
   <div class="sky"></div>
   <div class="sun"></div>
   <div class="grid-floor"></div>
@@ -320,13 +328,13 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
   <div class="hero-inner">
     <img class="hero-logo" src="assets/vice-logo.png" alt="VICE Worcester">
     <h1 class="wide">Worcester's new <span>bad habit.</span></h1>
-    <p class="sub">Cocktails, live music and late nights on Pleasant Street.</p>
+    <p class="sub">A queer bar for everyone. Be bad. Drink well. Repent tomorrow.</p>
     <div class="cta-row">
       <a class="btn solid" href="#week">What's on tonight</a>
       <a class="btn ghost" href="#merch">Shop merch</a>
     </div>
   </div>
-  <span class="slot-tag">VIDEO SLOT 01 · Hero loop · 10 to 15 s, no audio · crowd, pours, neon</span>
+  <span class="slot-tag">VIDEO SLOT 01 · Drop in a 10 to 15 s loop to replace this photo</span>
   <span class="scroll-cue">Scroll · 27 Pleasant St</span>
 </header>
 
@@ -339,7 +347,7 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
   <p class="lede">Hover (or tap) to see what a night at VICE looks like. Each one gets a real photo or clip from the bar.</p>
   <ul class="vices" id="vicesList"></ul>
 </section>
-<div class="cursor-media ph" id="cursorMedia"><div class="lbl"></div></div>
+<div class="cursor-media ph photo" id="cursorMedia"><img alt="" src="assets/photos/drink-sm.webp"></div>
 
 <!-- WEEK -->
 <section class="week" id="week">
@@ -354,15 +362,15 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
   <div class="eyebrow">The scene</div>
   <h2 class="h2 wide">See it<br><span class="teal">before</span><br>you're in it.</h2>
   <div class="wall">
-    <div class="ph vid w1"><div class="lbl"><b>VIDEO 02 · VERTICAL 9:16</b>15 s reel: doors open to packed floor</div></div>
-    <div class="ph w2"><div class="lbl"><b>PHOTO 01 · WIDE 16:9</b>The full room from the door, lights on</div></div>
-    <div class="ph w3"><div class="lbl"><b>PHOTO 02 · 4:5</b>Signature cocktail, close up</div></div>
-    <div class="ph vid w4"><div class="lbl"><b>VIDEO 03 · 4:5</b>Bartender pour in slow motion</div></div>
-    <div class="ph w5"><div class="lbl"><b>PHOTO 03 · 4:5</b>Performer on stage, crowd in frame</div></div>
-    <div class="ph w6"><div class="lbl"><b>PHOTO 04 · PANORAMA</b>Exterior on Pleasant St at night, sign lit</div></div>
+    <div class="ph photo w1"><img src="assets/photos/storefront.webp" srcset="assets/photos/storefront-sm.webp 800w, assets/photos/storefront.webp 1600w" sizes="(max-width:980px) 100vw, 60vw" alt="VICE storefront on Pleasant Street at night, with a rainbow sign and a window asking what your vice is" loading="lazy" decoding="async"><span class="cap">27 Pleasant St</span></div>
+    <div class="ph photo w2"><img src="assets/photos/room.webp" srcset="assets/photos/room-sm.webp 800w, assets/photos/room.webp 1600w" sizes="(max-width:980px) 100vw, 60vw" alt="The VICE room under pink and blue lights with a disco ball" loading="lazy" decoding="async"><span class="cap">The room</span></div>
+    <div class="ph photo w3"><img src="assets/photos/drink.webp" srcset="assets/photos/drink-sm.webp 800w, assets/photos/drink.webp 1600w" sizes="(max-width:980px) 100vw, 60vw" alt="A cocktail raised in front of the neon VICE sign" loading="lazy" decoding="async"><span class="cap">Pick your sin</span></div>
+    <div class="ph photo w4"><img src="assets/photos/neon.webp" srcset="assets/photos/neon-sm.webp 800w, assets/photos/neon.webp 1600w" sizes="(max-width:980px) 100vw, 60vw" alt="The neon VICE Worcester sign glowing pink and teal" loading="lazy" decoding="async"><span class="cap">The glow</span></div>
+    <div class="ph photo w5"><img src="assets/photos/bottles.webp" srcset="assets/photos/bottles-sm.webp 800w, assets/photos/bottles.webp 1600w" sizes="(max-width:980px) 100vw, 60vw" alt="Bottles lined up on the lit back bar" loading="lazy" decoding="async"><span class="cap">Back bar</span></div>
+    <div class="ph photo w6"><img src="assets/photos/sign-rainbow.webp" srcset="assets/photos/sign-rainbow-sm.webp 800w, assets/photos/sign-rainbow.webp 1600w" sizes="(max-width:980px) 100vw, 60vw" alt="Rainbow VICE sign above the front door" loading="lazy" decoding="async"><span class="cap">Allies welcome</span></div>
   </div>
   <div class="media-plan">
-    <div><h4>Shot list, not guesswork</h4><p>Every slot is labeled with the exact shot and size it needs, so the owner can fill it from one phone and one busy night.</p></div>
+    <div><h4>Real nights, real photos</h4><p>Every image here is from VICE's own launch shoot, cropped and compressed so the whole wall loads in about a second on a phone.</p></div>
     <div><h4>Video that loads fast</h4><p>Short muted loops, compressed for phones, with a still image shown first so the page never waits.</p></div>
     <div><h4>Instagram keeps it fresh</h4><p>New posts from @ViceWorcester can feed this wall, so the site stays current without logging in.</p></div>
   </div>
@@ -473,11 +481,11 @@ const PROGRAM = {
   6:{t:"Vice Saturdays",d:"The big one. Guest DJ, late last call.",s:22}
 };
 const VICES = [
-  {t:"Cocktails",d:"Signature drinks with a Miami-after-dark twist.",m:"PHOTO 05 · Signature cocktail on the bar, neon behind"},
-  {t:"Live Music",d:"Local bands, every week.",m:"VIDEO 04 · Band mid-song, crowd hands up"},
-  {t:"Late Nights",d:"Open till 2 on Fridays and Saturdays.",m:"VIDEO 05 · Dance floor after midnight"},
-  {t:"Open Mic",d:"Your five minutes start here.",m:"PHOTO 06 · First-timer at the mic"},
-  {t:"Your Party",d:"Sections and buyouts for any occasion.",m:"PHOTO 07 · Group toast in a reserved section"},
+  {t:"Cocktails",d:"Seven Deadly Sins menu. Every sin is $12.",img:"drink",alt:"A cocktail held up in front of the neon sign"},
+  {t:"Live Music",d:"Local bands, every week.",img:"room",alt:"The room under pink and blue lights"},
+  {t:"Late Nights",d:"Open till 2 on Fridays and Saturdays.",img:"neon",alt:"The neon VICE sign"},
+  {t:"Open Mic",d:"Your five minutes start here.",img:"pinkbar",alt:"The bar lit pink"},
+  {t:"Your Party",d:"Sections and buyouts for any occasion.",img:"bottles",alt:"Bottles on the back bar"},
 ];
 // Merch runs on VICE's existing Fourthwall shop (link in @ViceWorcester bio). Paste the shop URL here,
 // and optionally each product's own page URL in "link".
@@ -516,20 +524,21 @@ function paintStatus(){
 }
 
 /* ---------- marquee ---------- */
-(function(){const words=["Cocktails","Live music","Late nights","27 Pleasant St","Local talent","Worcester"];
+(function(){const words=["Be bad","Drink well","Repent tomorrow","27 Pleasant St","A queer bar for everyone","Worcester"];
   let h="";for(let k=0;k<2;k++)words.forEach((w,i)=>h+=`<span class="${i%2?'fill':''}">${w}</span><em>▼</em>`);$("#mq").innerHTML=h;})();
 
 /* ---------- pick your vice ---------- */
 (function(){
   const ul=$("#vicesList"), cm=$("#cursorMedia");
   VICES.forEach((v,i)=>{const li=document.createElement("li");
-    li.innerHTML=`<button data-i="${i}"><span class="n">0${i+1}</span><span class="t wide">${v.t}</span><span class="d">${v.d}</span></button><div class="m ph"><div class="lbl"><b>${v.m.split(" · ")[0]}</b>${v.m.split(" · ")[1]}</div></div>`;
+    li.innerHTML=`<button data-i="${i}"><span class="n">0${i+1}</span><span class="t wide">${v.t}</span><span class="d">${v.d}</span></button><div class="m ph photo"><img src="assets/photos/${v.img}-sm.webp" alt="${v.alt}" loading="lazy" decoding="async"></div>`;
     ul.appendChild(li);});
   const fine=matchMedia("(hover:hover) and (min-width:981px)").matches;
+  if(fine) VICES.forEach(v=>{const i=new Image();i.src=`assets/photos/${v.img}-sm.webp`});
   ul.addEventListener("mousemove",e=>{if(!fine)return;cm.style.left=e.clientX+"px";cm.style.top=e.clientY+"px"});
   ul.querySelectorAll("button").forEach(b=>{
-    b.addEventListener("mouseenter",()=>{if(!fine)return;const v=VICES[b.dataset.i];const [a,c]=v.m.split(" · ");
-      cm.querySelector(".lbl").innerHTML=`<b>${a}</b>${c}`;cm.style.setProperty("--c1",b.dataset.i%2?"#123036":"#4a1336");cm.classList.add("show")});
+    b.addEventListener("mouseenter",()=>{if(!fine)return;const v=VICES[b.dataset.i];const im=cm.querySelector("img");
+      im.src=`assets/photos/${v.img}-sm.webp`;im.alt=v.alt;cm.classList.add("show")});
     b.addEventListener("mouseleave",()=>cm.classList.remove("show"));
     b.addEventListener("click",()=>{if(fine)return;const on=b.classList.contains("on");ul.querySelectorAll("button").forEach(x=>x.classList.remove("on"));if(!on)b.classList.add("on")});
   });
