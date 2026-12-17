@@ -250,6 +250,24 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
 .foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-top:40px;color:var(--mute);font-size:17px}
 
 /* crowd */
+.gallery-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.g-banner{margin:clamp(40px,6vw,80px) 0 14px;aspect-ratio:21/9;overflow:hidden;border-radius:4px;background:#111;cursor:zoom-in}
+.g-banner img{width:100%;height:100%;object-fit:cover;object-position:center 70%;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.g-masonry{columns:4 240px;column-gap:14px}
+.g-item{margin:0 0 14px;break-inside:avoid;overflow:hidden;border-radius:4px;background:#111;cursor:zoom-in}
+.g-item img{width:100%;height:auto;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .4s}
+.g-item:hover img,.g-banner:hover img{transform:scale(1.04);filter:saturate(1.2)}
+.split-ph{margin:0 0 clamp(28px,3vw,44px);aspect-ratio:16/10;overflow:hidden;border-radius:4px;border:3px solid var(--ink);cursor:zoom-in}
+.split-ph img{width:100%;height:100%;object-fit:cover;display:block;object-position:center 30%}
+.crowd-grid .ph.photo,.wall .ph.photo{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:999;background:var(--ink);display:none;align-items:center;justify-content:center}
+.lb.open{display:flex}
+.lb img{max-width:92vw;max-height:84vh;object-fit:contain;border-radius:4px;box-shadow:0 20px 80px rgba(234,58,131,.25)}
+.lb button{position:absolute;background:none;border:0;color:#fff;font:700 clamp(34px,4vw,54px)/1 "Archivo",sans-serif;cursor:pointer;padding:18px;min-width:64px;min-height:64px}
+.lb button:hover{color:var(--pink)}
+.lb .x{top:8px;right:12px}.lb .pv{left:8px;top:50%;transform:translateY(-50%)}.lb .nx{right:8px;top:50%;transform:translateY(-50%)}
+.lb .cnt{position:absolute;bottom:18px;left:0;right:0;text-align:center;font:15px "Space Mono",monospace;letter-spacing:.12em;color:var(--teal)}
+@media (max-width:700px){.g-masonry{columns:2;column-gap:10px}.g-item{margin-bottom:10px}.g-banner{aspect-ratio:3/2}.lb .pv,.lb .nx{top:auto;bottom:6px;transform:none}}
 .crowd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(40px,6vw,80px)}
 .crowd-grid .ph{aspect-ratio:4/5;border-radius:4px}
 .crowd-grid .c-wide{grid-column:span 2;aspect-ratio:auto}
@@ -413,6 +431,36 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
   </div>
 </section>
 
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-head">
+    <div>
+      <div class="eyebrow">Nights at VICE</div>
+      <h2 class="h2 wide">Last night<br><span class="teal">looked like this.</span></h2>
+    </div>
+    <a class="bag-btn" href="https://www.instagram.com/viceworcester/" target="_blank" rel="noopener" style="text-decoration:none">More on @ViceWorcester ↗</a>
+  </div>
+  <figure class="g-banner"><img src="assets/photos/g-room.webp" srcset="assets/photos/g-room-sm.webp 760w, assets/photos/g-room.webp 1600w" sizes="100vw" alt="A packed room under pink lights and a disco ball" loading="lazy" decoding="async"></figure>
+  <div class="g-masonry">
+    <figure class="g-item"><img src="assets/photos/g-barview.webp" srcset="assets/photos/g-barview-sm.webp 760w, assets/photos/g-barview.webp 1600w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" alt="The view down the bar to the neon sign" loading="lazy" decoding="async"></figure>
+    <figure class="g-item"><img src="assets/photos/g-four.webp" srcset="assets/photos/g-four-sm.webp 760w, assets/photos/g-four.webp 1600w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" alt="Four friends together at the bar" loading="lazy" decoding="async"></figure>
+    <figure class="g-item"><img src="assets/photos/g-backbar.webp" srcset="assets/photos/g-backbar-sm.webp 760w, assets/photos/g-backbar.webp 1600w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" alt="A bartender at the lit back bar" loading="lazy" decoding="async"></figure>
+    <figure class="g-item"><img src="assets/photos/g-laugh.webp" srcset="assets/photos/g-laugh-sm.webp 760w, assets/photos/g-laugh.webp 1600w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" alt="Friends laughing at the bar" loading="lazy" decoding="async"></figure>
+    <figure class="g-item"><img src="assets/photos/g-mural.webp" srcset="assets/photos/g-mural-sm.webp 760w, assets/photos/g-mural.webp 1600w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" alt="A performer and a guest at the graffiti mural" loading="lazy" decoding="async"></figure>
+    <figure class="g-item"><img src="assets/photos/g-trio.webp" srcset="assets/photos/g-trio-sm.webp 760w, assets/photos/g-trio.webp 1600w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" alt="Three friends posing together" loading="lazy" decoding="async"></figure>
+    <figure class="g-item"><img src="assets/photos/g-cheers.webp" srcset="assets/photos/g-cheers-sm.webp 760w, assets/photos/g-cheers.webp 1600w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" alt="Two friends raising their drinks" loading="lazy" decoding="async"></figure>
+    <figure class="g-item"><img src="assets/photos/g-pour.webp" srcset="assets/photos/g-pour-sm.webp 760w, assets/photos/g-pour.webp 1600w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" alt="A bartender pouring a drink" loading="lazy" decoding="async"></figure>
+    <figure class="g-item"><img src="assets/photos/g-couple.webp" srcset="assets/photos/g-couple-sm.webp 760w, assets/photos/g-couple.webp 1600w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" alt="A couple at the back bar" loading="lazy" decoding="async"></figure>
+    <figure class="g-item"><img src="assets/photos/g-redbar.webp" srcset="assets/photos/g-redbar-sm.webp 760w, assets/photos/g-redbar.webp 1600w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" alt="The bar packed under red lights" loading="lazy" decoding="async"></figure>
+    <figure class="g-item"><img src="assets/photos/g-hug.webp" srcset="assets/photos/g-hug-sm.webp 760w, assets/photos/g-hug.webp 1600w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" alt="Two friends hugging" loading="lazy" decoding="async"></figure>
+    <figure class="g-item"><img src="assets/photos/g-table.webp" srcset="assets/photos/g-table-sm.webp 760w, assets/photos/g-table.webp 1600w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" alt="Three friends at a table" loading="lazy" decoding="async"></figure>
+    <figure class="g-item"><img src="assets/photos/g-sign.webp" srcset="assets/photos/g-sign-sm.webp 760w, assets/photos/g-sign.webp 1600w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" alt="The VICE Worcester neon sign" loading="lazy" decoding="async"></figure>
+    <figure class="g-item"><img src="assets/photos/g-group.webp" srcset="assets/photos/g-group-sm.webp 760w, assets/photos/g-group.webp 1600w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" alt="Four friends at the bar" loading="lazy" decoding="async"></figure>
+    <figure class="g-item"><img src="assets/photos/g-plaid.webp" srcset="assets/photos/g-plaid-sm.webp 760w, assets/photos/g-plaid.webp 1600w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" alt="A guest smiling at the bar" loading="lazy" decoding="async"></figure>
+    <figure class="g-item"><img src="assets/photos/g-brick.webp" srcset="assets/photos/g-brick-sm.webp 760w, assets/photos/g-brick.webp 1600w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" alt="Three friends at the brick wall" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
 <!-- MERCH -->
 <section class="merch" id="merch">
   <div class="merch-head">
@@ -433,6 +481,7 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
 <!-- STAGE / PARTY -->
 <section class="split" id="stage">
   <div class="a">
+    <figure class="split-ph"><img src="assets/photos/perform.webp" srcset="assets/photos/perform-sm.webp 760w, assets/photos/perform.webp 1600w" sizes="(max-width:980px) 100vw, 50vw" alt="A drag performer in a red wig at the graffiti mural" loading="lazy" decoding="async"></figure>
     <div class="eyebrow">Perform at VICE</div>
     <h2 class="wide">Get on<br>the stage.</h2>
     <p>DJs, drag, bands, comics and more. Want a night at VICE? Send us what you do.</p>
@@ -444,6 +493,7 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
     </form>
   </div>
   <div class="b" id="party">
+    <figure class="split-ph"><img src="assets/photos/party.webp" srcset="assets/photos/party-sm.webp 760w, assets/photos/party.webp 1600w" sizes="(max-width:980px) 100vw, 50vw" alt="A group of friends celebrating at the back bar" loading="lazy" decoding="async"></figure>
     <div class="eyebrow">Private events</div>
     <h2 class="wide">Throw it<br>here.</h2>
     <p>Birthdays, work parties, launches and buyouts. Tell us the night and the crowd, and we'll get back to you.</p>
@@ -632,6 +682,27 @@ $("#menuBtn").onclick=()=>{const n=$("#nav");const o=n.classList.toggle("menu-op
 document.querySelectorAll(".nav ul a").forEach(a=>a.onclick=()=>{$("#nav").classList.remove("menu-open");$("#menuBtn").textContent="Menu"});
 
 paintStatus(); paintWeek(); paintHours(); setInterval(paintStatus,60000);
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous photo">‹</button><button class="nx" aria-label="Next photo">›</button>
+  <img alt=""><div class="cnt"></div>
+</div>
+<script>
+(function(){
+  const lb=document.getElementById('lb'),big=lb.querySelector('img'),cnt=lb.querySelector('.cnt');
+  const imgs=[...document.querySelectorAll('.wall .ph.photo img,.crowd-grid .ph.photo img,.g-banner img,.g-item img,.split-ph img')];
+  let i=0,last=null;
+  function show(n){i=(n+imgs.length)%imgs.length;const im=imgs[i];big.src=im.currentSrc&&im.currentSrc.indexOf('-sm.')<0?im.currentSrc:im.src;big.alt=im.alt;cnt.textContent=(i+1)+' / '+imgs.length}
+  function open(n){last=document.activeElement;show(n);lb.classList.add('open');document.body.style.overflow='hidden';lb.querySelector('.x').focus()}
+  function close(){lb.classList.remove('open');document.body.style.overflow='';if(last)last.focus()}
+  imgs.forEach((im,n)=>{const t=im.closest('.ph,figure');t.tabIndex=0;t.setAttribute('role','button');t.setAttribute('aria-label','View photo: '+im.alt);
+    t.addEventListener('click',()=>open(n));t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(n)}})});
+  lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=()=>show(i-1);lb.querySelector('.nx').onclick=()=>show(i+1);
+  lb.addEventListener('click',e=>{if(e.target===lb)close()});
+  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
+  let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));x0=null});
+})();
 </script>
 </body>
 </html>
