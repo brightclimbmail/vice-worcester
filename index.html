@@ -225,10 +225,14 @@ const VICES = [
 // and optionally each product's own page URL in "link".
 const SHOP_URL = "https://worcester-vice-llc-shop.fourthwall.com/";
 const PRODUCTS = [
-  {id:"hood",n:"VICE Hoodie",bg:"#123036",link:""},
-  {id:"tee",n:"VICE Tee",bg:"#1b1424",link:""},
-  {id:"hat",n:"VICE Hat",bg:"#3a1033",link:""},
-  {id:"more",n:"New drops",bg:"#16121f",link:""},
+  {n:"VICE Hoodie",price:"$31",img:"https://imgproxy.fourthwall.dev/8aUMfTq3jTelAnmw70AfaVKYkh-LIlRcjJx5IYyKlOs/w:720/sm:1/enc/7N_cX-4h0K6gGjGh/6i9bmlYYBQYggLtK/c3wzTFcsraqFo5uA/AxU2gmnZjadIgyLB/Dss0kJ6euFl910kS/iZHw9dNQvco0EY8l/_S2Qmoijv9tkIH9R/VNsk20eIszyjAG48/ZWPkBhGqjKyaprNN/8qVu8YRxgRTraoTE/2nbOQIBkVcI1F8So/CIrBTH4pCKLX_F-W/ueBL70IPyzipICKj/UQnZJTXmI2xQgYoF/Df8gu1neJhc.jpg",link:"https://worcester-vice-llc-shop.fourthwall.com/products/vice-hoodie-black-worcester"},
+  {n:"VICE Welcome Tee",price:"$20",img:"https://imgproxy.fourthwall.dev/IaNXOHsfzshWnGCCy7joIqkRF_RWA1nZgc9yjSRymhU/w:720/sm:1/enc/zv1HfOWkB0GEj5Nd/C1j1zYobnvjsmqs-/RN8AbhwEv-dKMIM9/HDRoCbB9PI4R105_/XiojvGJEUYdV5Ux8/uthFh8UwlKr5D5mz/HIwtEjXGo6KRZi7h/ovgg0p_4kN6I7wc-/FrFSQhyqHuWEQ3FI/jbv128pA4_hAqguy/NAlmc0JWMDvbTD1p/0TzX8Ft1gzGAYT9N/8iZnCM_FZDKBUuGP/i_SAKhNsrT8GVnPd/BNgDvBnkMPY.jpg",link:"https://worcester-vice-llc-shop.fourthwall.com/products/vice-welcome-t-shirt-black-worcester"},
+  {n:"VICE Beanie",price:"$21",img:"https://imgproxy.fourthwall.dev/tZZDkjiJUycLkc39N2V4nWhaPyffwh9rVp6aA0rOqic/w:720/sm:1/enc/WZfDrYy7cMWEjz04/SgQTzNSUc7VbbBe5/ttDqPIRQXQyAWeOT/1jeCHgEinN-NEnm5/7LM3xCLfezhnAtw6/J7YQmoH71Xlht2s6/SSaa00pAaNx8t_Nh/hmtpksh-5VtaCiqD/HOg1yHzjIn_ftsdm/tOGhhQdpgcbUwzqC/sMTFvTRO8Ir4DyMV/3UWkA6AHbc80Kk_u/3VkVnjlyns4Bh6_x/SoBnq3PeiA52EuZ6/8Eqw-MFXLAw.jpg",link:"https://worcester-vice-llc-shop.fourthwall.com/products/vice-beanie-black-worcester"},
+  {n:"VICE Bucket Hat",price:"$21",img:"https://imgproxy.fourthwall.dev/d2TBPb7dLgq91zdVD-8Pf9Mak1w61-EwgcNfgjdeHcM/w:720/sm:1/enc/ouwUZ_fmO7o6hRau/Tq7b3GqI8_1tBWl9/W06hLv9hHdn-_xXB/n_937ZYT3ZbeUTmc/LDSixPTHL6yZ0vHc/3psMTrozpOr81CoZ/ryUyztbwpN_GOG7E/3erTJ8A2ICtjBFIG/FtvAeCPrSS_tGyFJ/WjPRUg6Spq7lPCNg/dQq3Zgguigh4yZfC/HMPASLazBaN2luug/r1EMcEuMCarLs5ix/NH6ztBNZG2_vwPJA/kxY7b7VwQ_g.jpg",link:"https://worcester-vice-llc-shop.fourthwall.com/products/vice-bucket"},
+  {n:"VICE Tank Top",price:"$22",img:"https://imgproxy.fourthwall.dev/Ny6jY0l9DTHdv7eksGXRMRcTezU9pt9aBQW0yaD4Xy0/w:720/sm:1/enc/R2yHq0gjpdRlixjE/2Y0BnN5K5OyuzDQL/iRRd5BuGpcjqY6DM/5G3ovNjz53jMDeNF/BleEuRTi3W9CWUxO/uxnJ5UtJO3lcNeCd/qEVbu41_qfEJaMAR/VHhhCiBRAxumE-fd/wu56slqorc0ymjGQ/2JMZrcSOfZpWaKjx/LGMC3QgEOI5ebozX/jcLiZDnJLAO8jxT9/IHY9f6VWHv1_J6qA/uEB1c-noq4Lt_bzv/IExDdSPrQI8.jpg",link:"https://worcester-vice-llc-shop.fourthwall.com/products/vice-tank-top"},
+  {n:"VICE Crop Top",price:"$22",img:"https://imgproxy.fourthwall.dev/OfGeQDbVmetjMWxAardDi3EvpytRdxWHYGjLjy4StcU/w:720/sm:1/enc/bnWH_Y06_zl0B-zf/COkjk0tt3Q4rJRiL/7MEHaV7iNnbbtaf0/ZrFORrpWwTvX_3uv/QLBpUrlkEdUFe6MC/NZnyTSgwb9igz02L/JbA84V6sjMAefCYK/BPUVhY1o-mLd_LKm/fj2fwguT2uKP2cXq/vbL4hGXhuVWAhawg/tva1DYEeQ8_lhQQx/l3zYdEYHqtd5xW8y/mgyD28SmFNm4DzsX/zsT8-mUMXqvvZRLu/VeVmfJcK264.jpg",link:"https://worcester-vice-llc-shop.fourthwall.com/products/vice-crop-top-black"},
+  {n:"VICE Avatars Tee",price:"$20",img:"https://imgproxy.fourthwall.dev/U1e0UFrKPiNVJmm7rNYt6RSmmUvCzTWt73lImWykmlU/w:720/sm:1/enc/fNunKqml5KR_f334/_4AtJr2HjW6MXXUE/jUQCss2d_YvwPQnO/FoaEXZPJ_eyg57Ky/yArtOrGgtfDPQr-z/5h-x7dmIalPS2Paa/9kRf2yL3FMEfURhY/qgSuk2GatUBBDsde/ByPwGdCdkuoRInof/Aek-2v_JsJc_eGVY/9mrHPyrRO9qY6uOI/hbrZyX0QEvoOteET/HTcwyYGWcmdVIAsK/Rg4wds61kj7eCBJN/3uSqYNKTaEA.jpg",link:"https://worcester-vice-llc-shop.fourthwall.com/products/vice-avatars-dark-colors"},
+  {n:"VICE Drawstring Bag",price:"$19",img:"https://imgproxy.fourthwall.dev/6RPN58i5T6hQItBTHFWKydoEXXETwYkd0tj76tRcXQk/w:720/sm:1/enc/gNwjkvycZu99U8AE/cgX36naJy_Zz5f9H/AEnYGsfAAfCL1Vuc/K2t9dn91J7ZNCkdA/OL3O2AA59bqgO-8p/aOPb9iO8B7cNsjZV/tYKCCGTNxRXNisLR/tXqqK1I4aRMiA_pX/7An0HM8UMwuLvL-h/et1v4mQWobeTey-3/0ZeZoWB4bs0hTOw2/Ia7rH7hMK73cnez5/Ps_1vxWwgxXRB98a/OiCk6_bakwiW5Rg8/NlN22gnRr2Q.jpg",link:"https://worcester-vice-llc-shop.fourthwall.com/products/vice-drawstring"},
 ];
 
 /* ---------- helpers ---------- */
@@ -317,8 +321,8 @@ const money=v=>"$"+v.toFixed(0);
 (function(){
   const wrap=$("#products");
   PRODUCTS.forEach(p=>{const el=document.createElement("article");el.className="prod";
-    el.innerHTML=`<div class="img" style="--bg:${p.bg}">${p.tag?`<span class="tag">${p.tag}</span>`:""}<img src="assets/vice-logo.png" alt="${p.n}"></div>
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h3>${p.n}</h3></div>
+    el.innerHTML=`<div class="img photo-prod"><img src="${p.img}" alt="${p.n}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/vice-logo.png';this.parentNode.classList.remove('photo-prod')"></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h3>${p.n}</h3><span class="price">${p.price}</span></div>
       <a class="add" href="${p.link||SHOP_URL}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Shop now ↗</a>`;
     wrap.appendChild(el);});
 })();
