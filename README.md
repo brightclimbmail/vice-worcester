@@ -37,3 +37,7 @@ VICE already sells merch through **Fourthwall**, which handles printing, checkou
 ## Hosting
 - **The concept/demo** is fine on a public GitHub Pages repo. No secrets live in the code.
 - **The live store should not run on GitHub Pages.** GitHub's terms say Pages isn't meant to run an online business or e-commerce site. Deploy the same repo to a host that allows commercial sites instead, such as Cloudflare Pages or Netlify, and connect viceworcester.com to it.
+
+## Preview and go-live
+- Preview: https://vice.brightclimb.com (CNAME file = `vice.brightclimb.com`, a CNAME record `vice` -> `brightclimbmail.github.io` in brightclimb.com DNS at Hostinger). Every page has `<meta name="robots" content="noindex">` while it's a preview.
+- Go-live: set CNAME to the client's domain, remove the noindex lines, point the client's DNS at GitHub Pages, then delete the `vice` record at Hostinger.
