@@ -2,7 +2,7 @@ name: Update events from VICE calendar
 
 on:
   schedule:
-    - cron: "17 * * * *"   # hourly
+    - cron: "*/10 * * * *"   # every 10 minutes (GitHub may delay scheduled runs)
   workflow_dispatch:
 
 permissions:

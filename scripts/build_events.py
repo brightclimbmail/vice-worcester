@@ -20,6 +20,7 @@ from zoneinfo import ZoneInfo
 NY = ZoneInfo("America/New_York")
 OUT = os.path.join(os.path.dirname(__file__), "..", "assets", "events.json")
 DAYS_AHEAD = 60
+CLOSED_FILE = os.path.join(os.path.dirname(__file__), "closed-dates.json")
 NIGHT_ROLLOVER_HOUR = 5  # events starting before 5 AM belong to the previous night
 
 
@@ -35,6 +36,21 @@ def clean_detail(d):
     if m:
         d = ("DJ " if m.group(1).lower() == "dj" else "Hosted by ") + m.group(2).strip()
     return d[:80]
+
+
+def closed_dates(events, now=None):
+    """Dates VICE is closed: scripts/closed-dates.json plus any all-day calendar entry with "closed" in its title."""
+    today = (now or dt.datetime.now(NY)).date().isoformat()
+    out = set()
+    try:
+        out |= set(json.load(open(CLOSED_FILE)))
+    except FileNotFoundError:
+        pass
+    for e in events:
+        st = e.get("start", {})
+        if "date" in st and e.get("status") != "cancelled" and "closed" in (e.get("summary") or "").lower():
+            out.add(st["date"])
+    return sorted(d for d in out if d >= today)
 
 
 def to_public(events, now=None):
@@ -99,17 +115,19 @@ def main():
         else:
             raw = fetch_google()
         events = to_public(raw)
+        closed = closed_dates(raw)
     except Exception as exc:  # keep last good data
         print(f"Calendar read failed, keeping the current events.json: {exc}", file=sys.stderr)
         return 0
-    data = {"updated": dt.datetime.now(NY).isoformat(timespec="minutes"), "events": events}
+    data = {"updated": dt.datetime.now(NY).isoformat(timespec="minutes"), "closed": closed, "events": events}
     old = None
     if os.path.exists(OUT):
         try:
-            old = json.load(open(OUT)).get("events")
+            o = json.load(open(OUT))
+            old = (o.get("events"), o.get("closed"))
         except Exception:
             pass
-    if old == events:
+    if old == (events, closed):
         print("No calendar changes.")
         return 0
     with open(OUT, "w") as fh:

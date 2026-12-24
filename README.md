@@ -44,8 +44,9 @@ VICE already sells merch through **Fourthwall**, which handles printing, checkou
 
 ## Live event calendar
 - The "This week" section reads `assets/events.json`. If that file is missing or broken, the page falls back to the regular hours (closed Mon; Sun and Tue to Thu 5 to 12; Fri and Sat 5 to 2).
+- Closed dates (holidays) go in `scripts/closed-dates.json`; an all-day calendar entry with "closed" in its title also counts.
 - `scripts/build_events.py` builds the file from the VICE Events Google Calendar. It publishes only the event title, night, start and end time, and a short "DJ ..." or "Hosted by ..." line. All-day entries, canceled events and private events are skipped. Events that start before 5 AM count as the previous night. On any error it keeps the last good file.
-- `.github/workflows/events.yml` runs it every hour (and on demand from the Actions tab) and commits the file only when events change.
+- `.github/workflows/events.yml` runs it every 10 minutes (GitHub can delay scheduled runs; on demand from the Actions tab) and commits the file only when events change.
 - Access: a Google Cloud service account with read-only access, so the calendar stays private and no calendar link sits in this public repo.
   1. In Google Cloud (connect@brightclimb.com), create a project, enable the Google Calendar API, create a service account, and download a JSON key. If the Workspace blocks key creation, an admin can allow it for this project.
   2. VICE shares the "VICE Events" calendar with the service account's email ("See all event details").

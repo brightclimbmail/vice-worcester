@@ -217,13 +217,15 @@ const DAYNAMES=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Sat
 const PROGRAM = Object.fromEntries(Object.entries(HOURS).map(([d,h])=>[d,h?{t:`Open ${fmtHr(h[0])} to ${fmtHr(h[1])}`,d:"Seven Deadly Sins on the menu. Tonight's lineup on @ViceWorcester.",s:h[0]}:null]));
 // Events by night (YYYY-MM-DD -> list). Filled from assets/events.json, which is built from
 // VICE's Google Calendar. If that file can't load, the week shows the regular hours.
-let EVENTS = {};
+let EVENTS = {}, CLOSED = new Set();
+const dkey=(n,i)=>{const t=new Date(Date.UTC(n.y,n.mo-1,n.d+i));return `${t.getUTCFullYear()}-${pad2(t.getUTCMonth()+1)}-${pad2(t.getUTCDate())}`;};
+const hoursOn=(n,i)=>CLOSED.has(dkey(n,i))?null:HOURS[((n.wd+i)%7+7)%7];
 const escH=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtT=h=>{const m=Math.round((h%1)*60);const b=fmtHr(Math.floor(h));return m?b.replace(" ",":"+pad2(m)+" "):b;};
 function loadEvents(){
   fetch("assets/events.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{
     const map={};(j.events||[]).forEach(e=>{if(e&&e.date&&e.title&&typeof e.start==="number"){(map[e.date]=map[e.date]||[]).push(e)}});
-    Object.values(map).forEach(l=>l.sort((a,b)=>a.start-b.start));EVENTS=map;paintWeek();
+    Object.values(map).forEach(l=>l.sort((a,b)=>a.start-b.start));EVENTS=map;CLOSED=new Set(Array.isArray(j.closed)?j.closed:[]);paintWeek();paintStatus();
   }).catch(()=>{});
 }
 const VICES = [
@@ -258,11 +260,11 @@ const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("show");setT
 /* ---------- live open/closed ---------- */
 function status(){
   const n=nowNY(), t=n.h+n.m/60;
-  const today=HOURS[n.wd], yest=HOURS[(n.wd+6)%7];
+  const today=hoursOn(n,0), yest=hoursOn(n,-1);
   if(yest && yest[1]>24 && t<yest[1]-24) return {open:true,closesIn:(yest[1]-24)-t,close:yest[1]};
   if(today && t>=today[0] && t<today[1]) return {open:true,closesIn:today[1]-t,close:today[1]};
   // next opening
-  for(let i=0;i<8;i++){const d=(n.wd+i)%7,h=HOURS[d]; if(!h)continue; if(i===0&&t>=h[0])continue;
+  for(let i=0;i<9;i++){const d=(n.wd+i)%7,h=hoursOn(n,i); if(!h)continue; if(i===0&&t>=h[0])continue;
     return {open:false,next:i===0?`today at ${fmtH(h[0])}`:i===1?`tomorrow at ${fmtH(h[0])}`:`${DAYNAMES[d]} at ${fmtH(h[0])}`};}
 }
 const dur=h=>{const H=Math.floor(h),M=Math.round((h-H)*60);return H?`${H}h ${M}m`:`${M} min`};
@@ -325,11 +327,11 @@ function paintWeek(){
   const n=nowNY(), rows=$("#rows"); rows.innerHTML="";
   const base=new Date(Date.UTC(n.y,n.mo-1,n.d));
   for(let i=0;i<7;i++){
-    const dt=new Date(base.getTime()+i*864e5), wd=dt.getUTCDay(); let ev=PROGRAM[wd];
+    const dt=new Date(base.getTime()+i*864e5), wd=dt.getUTCDay(); let ev=CLOSED.has(dkey(n,i))?null:PROGRAM[wd];
     const y=dt.getUTCFullYear(),mo=dt.getUTCMonth()+1,d=dt.getUTCDate();
     const mon=dt.toLocaleString("en-US",{month:"short",timeZone:"UTC"});
     const key=`${y}-${pad2(mo)}-${pad2(d)}`, sp=EVENTS[key];
-    if(sp&&sp.length){
+    if(sp&&sp.length&&!CLOSED.has(key)){
       const hrs=HOURS[wd];
       ev={t:sp.map(e=>e.title).join(" + "),
           d:sp.map(e=>`${fmtT(e.start)}${e.detail?" · "+e.detail:""}`).join(" / ")+(hrs?`. Open ${fmtHr(hrs[0])} to ${fmtHr(hrs[1])}.`:""),
