@@ -6,6 +6,16 @@
 <meta name="robots" content="noindex">
 <title>VICE Worcester | A Queer Bar for Everyone on Pleasant St</title>
 <meta name="description" content="VICE Worcester. A queer bar for everyone. Cocktails and late nights at 27 Pleasant Street, Worcester, MA. Open Tue to Sun from 5 PM.">
+<link rel="canonical" href="https://vice.brightclimb.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VICE Worcester">
+<meta property="og:title" content="VICE Worcester | A Queer Bar for Everyone on Pleasant St">
+<meta property="og:description" content="VICE Worcester. A queer bar for everyone. Cocktails and late nights at 27 Pleasant Street, Worcester, MA. Open Tue to Sun from 5 PM.">
+<meta property="og:url" content="https://vice.brightclimb.com/">
+<meta property="og:image" content="https://vice.brightclimb.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/vice-logo.png">
 <meta name="theme-color" content="#07060b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -141,9 +151,9 @@
     <h2 class="wide">Get on<br>the stage.</h2>
     <p>DJs, drag, bands, comics and more. Want a night at VICE? Send us what you do.</p>
     <form data-demo="performer">
-      <div class="two"><input required placeholder="Name or act"><input required type="email" placeholder="Email"></div>
-      <select required><option value="">What do you do?</option><option>Live band</option><option>DJ</option><option>Comedy</option><option>Spoken word</option><option>Drag or variety</option><option>Something else</option></select>
-      <input placeholder="Link to your music, video or Instagram">
+      <div class="two"><input required name="name" placeholder="Name or act"><input required name="email" type="email" placeholder="Email"></div>
+      <select required name="type"><option value="">What do you do?</option><option>Live band</option><option>DJ</option><option>Comedy</option><option>Spoken word</option><option>Drag or variety</option><option>Something else</option></select>
+      <input name="link" placeholder="Link to your music, video or Instagram"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button>Send my pitch</button>
     </form>
   </div>
@@ -153,9 +163,9 @@
     <h2 class="wide">Throw it<br>here.</h2>
     <p>Birthdays, work parties, launches and buyouts. Tell us the night and the crowd, and we'll get back to you.</p>
     <form data-demo="party">
-      <div class="two"><input required placeholder="Your name"><input required type="email" placeholder="Email"></div>
-      <div class="two"><input required type="date" aria-label="Date"><input type="number" min="10" placeholder="Guests"></div>
-      <select><option>Section reservation</option><option>Partial buyout</option><option>Full buyout</option></select>
+      <div class="two"><input required name="name" placeholder="Your name"><input required name="email" type="email" placeholder="Email"></div>
+      <div class="two"><input required name="date" type="date" aria-label="Date"><input name="guests" type="number" min="10" placeholder="Guests"></div>
+      <select name="kind"><option>Section reservation</option><option>Partial buyout</option><option>Full buyout</option></select><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button>Check my date</button>
     </form>
   </div>
@@ -185,7 +195,7 @@
   <div class="eyebrow" style="justify-content:center">The VICE list</div>
   <h2 class="h2 wide">First to<br>know.</h2>
   <p class="lede" style="margin-inline:auto">Lineup news and merch drops, straight to your inbox.</p>
-  <form data-demo="list"><input required type="email" placeholder="Your email"><button>I'm in</button></form>
+  <form data-demo="list"><input required name="email" type="email" placeholder="Your email"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button>I'm in</button></form>
 </section>
 
 <footer class="site">
@@ -374,12 +384,21 @@ const money=v=>"$"+v.toFixed(0);
 })();
 document.querySelectorAll(".shop-link").forEach(a=>a.href=SHOP_URL);
 
-/* ---------- forms (demo) ---------- */
+/* ---------- forms ---------- */
+const FORM_ENDPOINT = ""; // Apps Script web app /exec URL; empty = open the visitor's email app
 const SUBJ={performer:"Booking pitch",party:"Private event request",list:"Add me to the VICE list"};
-document.querySelectorAll("form[data-demo]").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();
-  const lines=[...f.querySelectorAll("input,select")].map(i=>`${i.placeholder||i.getAttribute("aria-label")||"Type"}: ${i.value}`).join("\n");
-  location.href=`mailto:info@viceworcester.com?subject=${encodeURIComponent(SUBJ[f.dataset.demo])}&body=${encodeURIComponent(lines)}`;
-  toast("Opening your email app…");}));
+const DONE={performer:"Got it. We'll be in touch about a night.",party:"Got it. We'll get back to you about your date.",list:"You're on the list."};
+document.querySelectorAll("form[data-demo]").forEach(f=>f.addEventListener("submit",async e=>{e.preventDefault();
+  const fields=[...f.querySelectorAll("input:not(.hp),select")];
+  if(!FORM_ENDPOINT){
+    const lines=fields.map(i=>`${i.placeholder||i.getAttribute("aria-label")||"Type"}: ${i.value}`).join("\n");
+    location.href=`mailto:info@viceworcester.com?subject=${encodeURIComponent(SUBJ[f.dataset.demo])}&body=${encodeURIComponent(lines)}`;
+    toast("Opening your email app…");return;}
+  const btn=f.querySelector("button"),lbl=btn.textContent;btn.disabled=true;btn.textContent="Sending…";
+  const data=new URLSearchParams(new FormData(f));data.set("form",f.dataset.demo);
+  try{await fetch(FORM_ENDPOINT,{method:"POST",mode:"no-cors",body:data});f.reset();toast(DONE[f.dataset.demo]);}
+  catch(err){toast("That didn't send. Email info@viceworcester.com instead.");}
+  finally{btn.disabled=false;btn.textContent=lbl;}}));
 
 /* ---------- mobile menu ---------- */
 $("#menuBtn").onclick=()=>{const n=$("#nav");const o=n.classList.toggle("menu-open");$("#menuBtn").textContent=o?"Close":"Menu";$("#menuBtn").setAttribute("aria-expanded",o)};

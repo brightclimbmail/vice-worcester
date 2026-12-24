@@ -48,11 +48,29 @@ VICE already sells merch through **Fourthwall**, which handles printing, checkou
 - It publishes only the event title, night, start and end time, and a short "DJ ..." or "Hosted by ..." line. All-day entries, canceled events and private events are skipped. An all-day entry with "closed" in its title marks that date closed; extra closed holidays go in `extraClosed` in the script (and `scripts/closed-dates.json` for the backup). Events that start before 5 AM count as the previous night. On any error the site keeps the last good file.
 - Backup: `scripts/build_events.py` with `.github/workflows/events.yml` (run by hand from the Actions tab; needs `GCAL_SERVICE_ACCOUNT_JSON` and `GCAL_CALENDAR_ID` secrets). GitHub's own scheduled runs can be hours late, which is why the timer lives in Apps Script.
 
-## Go-live checklist (wait for domain access)
-1. Find where viceworcester.com is registered (Squarespace Domains or elsewhere) and write down every current DNS record first, especially MX, SPF, DKIM and DMARC for info@viceworcester.com. Don't change those.
-2. Change `CNAME` to `viceworcester.com` and remove the `noindex` meta line from index.html and gallery.html. Commit.
-3. At the registrar: replace the apex A records with GitHub Pages' four A records (185.199.108.153, .109.153, .110.153, .111.153), add the AAAA records if offered, and point `www` with a CNAME to `brightclimbmail.github.io`. Remove Squarespace's own A and CNAME website records only.
-4. In GitHub Pages settings, confirm the custom domain, wait for the certificate, then turn on Enforce HTTPS.
-5. Test: the site, www redirect, HTTPS, the calendar, Directions, merch links, gallery and both forms. Send a test email to info@viceworcester.com.
-6. Delete the `vice` record at Hostinger, and point VICE's Google Business Profile at the new site.
-7. Rollback: restore the saved Squarespace records (step 1) and set `CNAME` back to `vice.brightclimb.com`. Squarespace stays live until its plan is canceled, so keep it until the new site has run a week.
+## Go-live checklist (wait for domain access and Jack's OK)
+
+### DNS today (public lookup, 2026-12-24; nameservers nse1-4.squarespacedns.com)
+| Host | Type | Value | Action |
+|---|---|---|---|
+| @ | A | 198.185.159.144, 198.185.159.145, 198.49.23.144, 198.49.23.145 | Replace (Squarespace website) |
+| www | CNAME | ext-sq.squarespace.com | Replace (Squarespace website) |
+| @ | MX | 1 aspmx.l.google.com, 5 alt1/alt2.aspmx.l.google.com, 10 alt3/alt4.aspmx.l.google.com | DO NOT TOUCH (Google Workspace email) |
+| @ | TXT | google-site-verification=00OA1EjYo_Xm3mo5nrw18EE56_MknTOa55GUBQHP0OU | DO NOT TOUCH |
+No SPF, DKIM or DMARC records exist today. Not needed for the switch; adding them later improves email delivery (VICE's OK first).
+
+### Steps
+1. In Squarespace (Domains > viceworcester.com > DNS), screenshot every record, including any the public lookup can't see.
+2. Run `scripts/go-live.sh` (sets CNAME to viceworcester.com, removes noindex, switches canonical and share links, adds robots.txt and sitemap.xml). Commit and push.
+3. In the forms Apps Script, set the NOTIFY_TO property to info@viceworcester.com.
+4. In Squarespace DNS: delete the "Squarespace Defaults" preset (the four A records and www CNAME above) only. Add:
+   - @ A 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
+   - @ AAAA 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153
+   - www CNAME brightclimbmail.github.io
+5. GitHub repo Settings > Pages: confirm custom domain viceworcester.com, wait for the certificate, turn on Enforce HTTPS.
+6. Test on a phone: viceworcester.com, www, https, calendar, Directions, merch, gallery, all three forms, and an email in and out of info@viceworcester.com.
+7. Delete the `vice` CNAME on brightclimb.com (Hostinger). Update VICE's Google Business Profile website link. Add the domain to the client health check.
+8. Rollback: delete the GitHub records, restore the four Squarespace A records and the www CNAME above, set CNAME back to vice.brightclimb.com. Keep the Squarespace plan for a week after the switch.
+
+## Forms
+`scripts/vice-forms.gs` is an Apps Script web app (on connect@brightclimb.com). It emails each form to the NOTIFY_TO property with Reply-To set to the visitor, and logs every entry to a "VICE form submissions" sheet. Paste its /exec URL into `FORM_ENDPOINT` in index.html. While FORM_ENDPOINT is empty, the forms open the visitor's email app instead.
