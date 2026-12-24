@@ -41,3 +41,23 @@ VICE already sells merch through **Fourthwall**, which handles printing, checkou
 ## Preview and go-live
 - Preview: https://vice.brightclimb.com (CNAME file = `vice.brightclimb.com`, a CNAME record `vice` -> `brightclimbmail.github.io` in brightclimb.com DNS at Hostinger). Every page has `<meta name="robots" content="noindex">` while it's a preview.
 - Go-live: set CNAME to the client's domain, remove the noindex lines, point the client's DNS at GitHub Pages, then delete the `vice` record at Hostinger.
+
+## Live event calendar
+- The "This week" section reads `assets/events.json`. If that file is missing or broken, the page falls back to the regular hours (closed Mon; Sun and Tue to Thu 5 to 12; Fri and Sat 5 to 2).
+- `scripts/build_events.py` builds the file from the VICE Events Google Calendar. It publishes only the event title, night, start and end time, and a short "DJ ..." or "Hosted by ..." line. All-day entries, canceled events and private events are skipped. Events that start before 5 AM count as the previous night. On any error it keeps the last good file.
+- `.github/workflows/events.yml` runs it every hour (and on demand from the Actions tab) and commits the file only when events change.
+- Access: a Google Cloud service account with read-only access, so the calendar stays private and no calendar link sits in this public repo.
+  1. In Google Cloud (connect@brightclimb.com), create a project, enable the Google Calendar API, create a service account, and download a JSON key. If the Workspace blocks key creation, an admin can allow it for this project.
+  2. VICE shares the "VICE Events" calendar with the service account's email ("See all event details").
+  3. In this repo, go to Settings, then Secrets and variables, then Actions, and add `GCAL_SERVICE_ACCOUNT_JSON` (paste the whole key file) and `GCAL_CALENDAR_ID` (the calendar ID from its settings page).
+  4. Run the workflow once from the Actions tab and check the preview.
+- Until the secrets exist, the workflow does nothing, and events.json can be refreshed by hand: `python scripts/build_events.py --from-json <Google API events export>`.
+
+## Go-live checklist (wait for domain access)
+1. Find where viceworcester.com is registered (Squarespace Domains or elsewhere) and write down every current DNS record first, especially MX, SPF, DKIM and DMARC for info@viceworcester.com. Don't change those.
+2. Change `CNAME` to `viceworcester.com` and remove the `noindex` meta line from index.html and gallery.html. Commit.
+3. At the registrar: replace the apex A records with GitHub Pages' four A records (185.199.108.153, .109.153, .110.153, .111.153), add the AAAA records if offered, and point `www` with a CNAME to `brightclimbmail.github.io`. Remove Squarespace's own A and CNAME website records only.
+4. In GitHub Pages settings, confirm the custom domain, wait for the certificate, then turn on Enforce HTTPS.
+5. Test: the site, www redirect, HTTPS, the calendar, Directions, merch links, gallery and both forms. Send a test email to info@viceworcester.com.
+6. Delete the `vice` record at Hostinger, and point VICE's Google Business Profile at the new site.
+7. Rollback: restore the saved Squarespace records (step 1) and set `CNAME` back to `vice.brightclimb.com`. Squarespace stays live until its plan is canceled, so keep it until the new site has run a week.

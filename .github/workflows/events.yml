@@ -1,0 +1,38 @@
+name: Update events from VICE calendar
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # hourly
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: events
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GCAL_SERVICE_ACCOUNT_JSON: ${{ secrets.GCAL_SERVICE_ACCOUNT_JSON }}
+      GCAL_CALENDAR_ID: ${{ secrets.GCAL_CALENDAR_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Google auth (official client)
+        run: pip install "google-auth==2.*" "requests==2.*"
+      - name: Build events.json
+        if: ${{ env.GCAL_SERVICE_ACCOUNT_JSON != '' }}
+        run: python scripts/build_events.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- assets/events.json; then echo "No changes"; exit 0; fi
+          git config user.name "vice-calendar-bot"
+          git config user.email "brightclimbmail@users.noreply.github.com"
+          git add assets/events.json
+          git commit -m "Update events from VICE calendar"
+          git push

@@ -215,9 +215,17 @@ const DAYNAMES=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Sat
 // Sample weekly programming (replace with VICE's real lineup)
 // Real nights only: built from the opening hours. Add named events here when VICE confirms them.
 const PROGRAM = Object.fromEntries(Object.entries(HOURS).map(([d,h])=>[d,h?{t:`Open ${fmtHr(h[0])} to ${fmtHr(h[1])}`,d:"Seven Deadly Sins on the menu. Tonight's lineup on @ViceWorcester.",s:h[0]}:null]));
-// Special events by date (YYYY-MM-DD). Each one replaces that night's default listing.
-// Example: "2026-12-31": {t:"New Year's Eve", d:"Countdown, DJ and a champagne toast.", s:20, e:26}
-const EVENTS = {};
+// Events by night (YYYY-MM-DD -> list). Filled from assets/events.json, which is built from
+// VICE's Google Calendar. If that file can't load, the week shows the regular hours.
+let EVENTS = {};
+const escH=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtT=h=>{const m=Math.round((h%1)*60);const b=fmtHr(Math.floor(h));return m?b.replace(" ",":"+pad2(m)+" "):b;};
+function loadEvents(){
+  fetch("assets/events.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{
+    const map={};(j.events||[]).forEach(e=>{if(e&&e.date&&e.title&&typeof e.start==="number"){(map[e.date]=map[e.date]||[]).push(e)}});
+    Object.values(map).forEach(l=>l.sort((a,b)=>a.start-b.start));EVENTS=map;paintWeek();
+  }).catch(()=>{});
+}
 const VICES = [
   {t:"Cocktails",d:"Seven Deadly Sins menu. Every sin is $12.",img:"drink",alt:"A cocktail held up in front of the neon sign"},
   {t:"Late Nights",d:"Open till 2 on Fridays and Saturdays.",img:"neon",alt:"The neon VICE sign"},
@@ -290,8 +298,8 @@ function paintStatus(){
 const pad2=n=>String(n).padStart(2,"0");
 function calTimes(y,mo,d,sh,eh){
   // eh may run past midnight (26 = 2 AM next day); times are Worcester local
-  const st=new Date(Date.UTC(y,mo-1,d,sh)), en=new Date(Date.UTC(y,mo-1,d,eh));
-  const f=t=>`${t.getUTCFullYear()}${pad2(t.getUTCMonth()+1)}${pad2(t.getUTCDate())}T${pad2(t.getUTCHours())}0000`;
+  const st=new Date(Date.UTC(y,mo-1,d,0,Math.round(sh*60))), en=new Date(Date.UTC(y,mo-1,d,0,Math.round(eh*60)));
+  const f=t=>`${t.getUTCFullYear()}${pad2(t.getUTCMonth()+1)}${pad2(t.getUTCDate())}T${pad2(t.getUTCHours())}${pad2(t.getUTCMinutes())}00`;
   return [f(st),f(en)];
 }
 const VLOC="VICE Worcester, 27 Pleasant St, Worcester, MA 01609";
@@ -321,14 +329,19 @@ function paintWeek(){
     const y=dt.getUTCFullYear(),mo=dt.getUTCMonth()+1,d=dt.getUTCDate();
     const mon=dt.toLocaleString("en-US",{month:"short",timeZone:"UTC"});
     const key=`${y}-${pad2(mo)}-${pad2(d)}`, sp=EVENTS[key];
-    if(sp) ev={t:sp.t,d:sp.d,s:sp.s??(HOURS[wd]||[17])[0],e:sp.e??(HOURS[wd]||[17,24])[1]};
+    if(sp&&sp.length){
+      const hrs=HOURS[wd];
+      ev={t:sp.map(e=>e.title).join(" + "),
+          d:sp.map(e=>`${fmtT(e.start)}${e.detail?" · "+e.detail:""}`).join(" / ")+(hrs?`. Open ${fmtHr(hrs[0])} to ${fmtHr(hrs[1])}.`:""),
+          s:sp[0].start, e:Math.max(...sp.map(e=>e.end||e.start+3))};
+    }
     else if(ev) ev={...ev,e:HOURS[wd][1]};
     const r=document.createElement("div"); r.className="row"+(i===0?" today":"")+(ev?"":" closed");
     r.innerHTML=`<div class="day">${i===0?"Tonight":DAYNAMES[wd].slice(0,3)}<b>${d}</b>${mon}</div>
-      <div><h3>${ev?ev.t:"Closed"}${i===0&&ev?'<span class="tonight-badge">Tonight</span>':''}</h3><p>${ev?ev.d:"Even vices need a night off."}</p></div>
+      <div><h3>${ev?escH(ev.t):"Closed"}${i===0&&ev?'<span class="tonight-badge">Tonight</span>':''}</h3><p>${ev?escH(ev.d):"Even vices need a night off."}</p></div>
       <div class="cal-wrap">${ev?`<button class="cal" aria-expanded="false">+ Calendar</button><div class="cal-menu" hidden><a class="g" target="_blank" rel="noopener">Google Calendar</a><button class="i">Apple / Outlook</button></div>`:""}</div>`;
     if(ev){
-      const title=sp?`${ev.t} at VICE`:"Night out at VICE", desc=`${ev.t}. ${ev.d}`;
+      const title=sp&&sp.length?`${ev.t} at VICE`:"Night out at VICE", desc=`${ev.t}. ${ev.d}`;
       const btn=r.querySelector(".cal"), menu=r.querySelector(".cal-menu");
       r.querySelector(".cal-menu .g").href=gcalUrl(title,desc,y,mo,d,ev.s,ev.e);
       btn.onclick=e=>{e.stopPropagation();document.querySelectorAll(".cal-menu").forEach(m=>{if(m!==menu){m.hidden=true;m.previousElementSibling.setAttribute("aria-expanded","false")}});menu.hidden=!menu.hidden;btn.setAttribute("aria-expanded",String(!menu.hidden))};
@@ -370,7 +383,7 @@ document.querySelectorAll("form[data-demo]").forEach(f=>f.addEventListener("subm
 $("#menuBtn").onclick=()=>{const n=$("#nav");const o=n.classList.toggle("menu-open");$("#menuBtn").textContent=o?"Close":"Menu";$("#menuBtn").setAttribute("aria-expanded",o)};
 document.querySelectorAll(".nav ul a").forEach(a=>a.onclick=()=>{$("#nav").classList.remove("menu-open");$("#menuBtn").textContent="Menu"});
 
-paintStatus(); paintWeek(); paintHours(); setInterval(paintStatus,60000);
+paintStatus(); paintWeek(); paintHours(); loadEvents(); setInterval(paintStatus,60000);
 </script>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous photo">‹</button><button class="nx" aria-label="Next photo">›</button>
