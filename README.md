@@ -44,15 +44,9 @@ VICE already sells merch through **Fourthwall**, which handles printing, checkou
 
 ## Live event calendar
 - The "This week" section reads `assets/events.json`. If that file is missing or broken, the page falls back to the regular hours (closed Mon; Sun and Tue to Thu 5 to 12; Fri and Sat 5 to 2).
-- Closed dates (holidays) go in `scripts/closed-dates.json`; an all-day calendar entry with "closed" in its title also counts.
-- `scripts/build_events.py` builds the file from the VICE Events Google Calendar. It publishes only the event title, night, start and end time, and a short "DJ ..." or "Hosted by ..." line. All-day entries, canceled events and private events are skipped. Events that start before 5 AM count as the previous night. On any error it keeps the last good file.
-- `.github/workflows/events.yml` runs it every 10 minutes (GitHub can delay scheduled runs; on demand from the Actions tab) and commits the file only when events change.
-- Access: a Google Cloud service account with read-only access, so the calendar stays private and no calendar link sits in this public repo.
-  1. In Google Cloud (connect@brightclimb.com), create a project, enable the Google Calendar API, create a service account, and download a JSON key. If the Workspace blocks key creation, an admin can allow it for this project.
-  2. VICE shares the "VICE Events" calendar with the service account's email ("See all event details").
-  3. In this repo, go to Settings, then Secrets and variables, then Actions, and add `GCAL_SERVICE_ACCOUNT_JSON` (paste the whole key file) and `GCAL_CALENDAR_ID` (the calendar ID from its settings page).
-  4. Run the workflow once from the Actions tab and check the preview.
-- Until the secrets exist, the workflow does nothing, and events.json can be refreshed by hand: `python scripts/build_events.py --from-json <Google API events export>`.
+- Main sync: a Google Apps Script on connect@brightclimb.com (`scripts/vice-calendar-sync.gs`). Every 10 minutes it reads the "VICE Events" calendar VICE shared with that account and, only when something changed, commits `assets/events.json` through the GitHub API. Pages republishes in about a minute. Setup is in the comment at the top of the script; the only secret is a fine-grained GitHub token (this repo only, Contents read/write) kept in the script's properties.
+- It publishes only the event title, night, start and end time, and a short "DJ ..." or "Hosted by ..." line. All-day entries, canceled events and private events are skipped. An all-day entry with "closed" in its title marks that date closed; extra closed holidays go in `extraClosed` in the script (and `scripts/closed-dates.json` for the backup). Events that start before 5 AM count as the previous night. On any error the site keeps the last good file.
+- Backup: `scripts/build_events.py` with `.github/workflows/events.yml` (run by hand from the Actions tab; needs `GCAL_SERVICE_ACCOUNT_JSON` and `GCAL_CALENDAR_ID` secrets). GitHub's own scheduled runs can be hours late, which is why the timer lives in Apps Script.
 
 ## Go-live checklist (wait for domain access)
 1. Find where viceworcester.com is registered (Squarespace Domains or elsewhere) and write down every current DNS record first, especially MX, SPF, DKIM and DMARC for info@viceworcester.com. Don't change those.

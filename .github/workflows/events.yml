@@ -1,8 +1,8 @@
 name: Update events from VICE calendar
 
+# Backup path only. The main sync is the Apps Script in scripts/vice-calendar-sync.gs
+# (GitHub's scheduled runs can be hours late). Run this by hand from the Actions tab if needed.
 on:
-  schedule:
-    - cron: "*/10 * * * *"   # every 10 minutes (GitHub may delay scheduled runs)
   workflow_dispatch:
 
 permissions:
