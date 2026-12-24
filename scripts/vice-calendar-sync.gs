@@ -7,10 +7,9 @@
  * republishes the site in about a minute.
  *
  * Setup (once):
- *  1. Services (+) > Google Calendar API > Add.
- *  2. Project Settings > Script properties > add GITHUB_TOKEN (a fine-grained GitHub token
+ *  1. Project Settings > Script properties > add GITHUB_TOKEN (a fine-grained GitHub token
  *     limited to the vice-worcester repo with Contents: Read and write).
- *  3. Select the function "setup" and click Run. Approve access. Done.
+ *  2. Select the function "setup" and click Run. Approve access. Done.
  *
  * Only title, night, start/end time and a short "DJ ..." / "Hosted by ..." line are
  * published. All-day entries, canceled and private events are skipped (an all-day entry
@@ -40,17 +39,12 @@ function sync() {
   const cals = CalendarApp.getCalendarsByName(CFG.calendarName);
   if (!cals.length) throw new Error('Calendar "' + CFG.calendarName + '" not found on this account.');
   const now = new Date();
-  const items = [];
-  let pageToken;
-  do {
-    const res = Calendar.Events.list(cals[0].getId(), {
-      singleEvents: true, orderBy: 'startTime', maxResults: 250, pageToken: pageToken,
-      timeMin: new Date(now.getTime() - 12 * 3600e3).toISOString(),
-      timeMax: new Date(now.getTime() + CFG.daysAhead * 864e5).toISOString(),
-    });
-    (res.items || []).forEach(e => items.push(e));
-    pageToken = res.nextPageToken;
-  } while (pageToken);
+  // CalendarApp expands repeating events and leaves out canceled ones.
+  const items = cals[0].getEvents(new Date(now.getTime() - 12 * 3600e3), new Date(now.getTime() + CFG.daysAhead * 864e5))
+    .map(ev => ev.isAllDayEvent()
+      ? { summary: ev.getTitle(), start: { date: ymd(ev.getAllDayStartDate()) } }
+      : { summary: ev.getTitle(), description: ev.getDescription(),
+          start: { dateTime: ev.getStartTime().toISOString() }, end: { dateTime: ev.getEndTime().toISOString() } });
 
   const events = toPublic(items, now);
   const closed = closedDates(items, now);
