@@ -2,8 +2,9 @@
  * VICE website forms -> email (Google Apps Script web app, runs on connect@brightclimb.com).
  *
  * Receives the three site forms (performer pitch, private event, VICE list),
- * emails each one to NOTIFY_TO with Reply-To set to the visitor, and logs it
- * to a "VICE form submissions" sheet as a backup.
+ * emails pitches and event requests to NOTIFY_TO with Reply-To set to the visitor,
+ * and logs every entry (including VICE list signups, which are not emailed) to the
+ * "VICE form submissions" sheet.
  *
  * Script properties (Project Settings > Script Properties):
  *   NOTIFY_TO  where messages go. Use connect@brightclimb.com while testing;
@@ -16,7 +17,7 @@
 const FORMS = {
   performer: { subject: 'Booking pitch', fields: ['name', 'email', 'type', 'link'] },
   party:     { subject: 'Private event request', fields: ['name', 'email', 'date', 'guests', 'kind'] },
-  list:      { subject: 'New VICE list signup', fields: ['email'] }
+  list:      { subject: 'New VICE list signup', fields: ['email'], noEmail: true } // signups only go to the sheet: one-line emails get flagged as spam
 };
 const LABELS = { name: 'Name', email: 'Email', type: 'What they do', link: 'Link', date: 'Date', guests: 'Guests', kind: 'Type of event' };
 
@@ -41,7 +42,7 @@ function doPost(e) {
     const body = form.fields.map((f, i) => `${LABELS[f]}: ${vals[i] || '-'}`).join('\n') +
       '\n\nSent from the form on viceworcester.com. Reply to this email to answer them.';
     const to = PropertiesService.getScriptProperties().getProperty('NOTIFY_TO') || Session.getEffectiveUser().getEmail();
-    MailApp.sendEmail({ to, replyTo: email, subject: `VICE website: ${form.subject}`, body, name: 'VICE website' });
+    if (!form.noEmail) MailApp.sendEmail({ to, replyTo: email, subject: `VICE website: ${form.subject}`, body, name: 'VICE website' });
     log_(p.form, vals);
   } finally {
     lock.releaseLock();
