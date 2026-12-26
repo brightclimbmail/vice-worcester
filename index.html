@@ -385,7 +385,7 @@ const money=v=>"$"+v.toFixed(0);
 document.querySelectorAll(".shop-link").forEach(a=>a.href=SHOP_URL);
 
 /* ---------- forms ---------- */
-const FORM_ENDPOINT = ""; // Apps Script web app /exec URL; empty = open the visitor's email app
+const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbz1L564v5971dWUpYMA2Q77uwq_OT6wtxNh4sjj1k6rJyTmDorN9so2KasXS7XBantMjg/exec"; // Apps Script web app /exec URL; empty = open the visitor's email app
 const SUBJ={performer:"Booking pitch",party:"Private event request",list:"Add me to the VICE list"};
 const DONE={performer:"Got it. We'll be in touch about a night.",party:"Got it. We'll get back to you about your date.",list:"You're on the list."};
 document.querySelectorAll("form[data-demo]").forEach(f=>f.addEventListener("submit",async e=>{e.preventDefault();

@@ -73,4 +73,4 @@ No SPF, DKIM or DMARC records exist today. Not needed for the switch; adding the
 8. Rollback: delete the GitHub records, restore the four Squarespace A records and the www CNAME above, set CNAME back to vice.brightclimb.com. Keep the Squarespace plan for a week after the switch.
 
 ## Forms
-`scripts/vice-forms.gs` is an Apps Script web app (on connect@brightclimb.com). It emails each form to the NOTIFY_TO property with Reply-To set to the visitor, and logs every entry to a "VICE form submissions" sheet. Paste its /exec URL into `FORM_ENDPOINT` in index.html. While FORM_ENDPOINT is empty, the forms open the visitor's email app instead.
+`scripts/vice-forms.gs` is an Apps Script web app (on connect@brightclimb.com). It emails each form to the NOTIFY_TO property with Reply-To set to the visitor, and logs every entry to a "VICE form submissions" sheet. Deployed 2026-12-26 as Apps Script project "vice site forms" (connect@); its /exec URL is in `FORM_ENDPOINT` in index.html. NOTIFY_TO is unset, so messages go to connect@brightclimb.com until go-live. While FORM_ENDPOINT is empty, the forms open the visitor's email app instead.
