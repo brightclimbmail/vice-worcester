@@ -331,3 +331,4 @@ footer.site{padding:60px var(--pad) 140px;border-top:3px solid var(--white)}
 .cal-menu a:hover,.cal-menu button:hover{background:var(--pink);color:var(--ink)}
 .cal-menu a+button{border-top:1px solid var(--line)}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+a.ig{color:inherit;text-decoration:underline;text-underline-offset:3px}a.ig:hover{color:var(--teal,#4DC4C2)}

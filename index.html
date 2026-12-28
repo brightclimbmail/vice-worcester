@@ -76,7 +76,7 @@
 <section class="week" id="week">
   <div class="eyebrow">This week at VICE</div>
   <h2 class="h2 wide">Plan the<br>damage.</h2>
-  <p class="lede">Doors open at 5, six nights a week. Follow @ViceWorcester for each night's lineup, and tap to put a night in your calendar.</p>
+  <p class="lede">Doors open at 5, six nights a week. Follow <a class="ig" href="https://www.instagram.com/viceworcester/" target="_blank" rel="noopener">@ViceWorcester</a> on Instagram for each night's lineup, and tap to put a night in your calendar.</p>
   <div class="rows" id="rows"></div>
 </section>
 
@@ -224,12 +224,13 @@ const fmtHr=h=>{h=h%24;return h===0?"12 AM":h===12?"12 PM":h>12?`${h-12} PM`:`${
 const DAYNAMES=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 // Sample weekly programming (replace with VICE's real lineup)
 // Real nights only: built from the opening hours. Add named events here when VICE confirms them.
-const PROGRAM = Object.fromEntries(Object.entries(HOURS).map(([d,h])=>[d,h?{t:`Open ${fmtHr(h[0])} to ${fmtHr(h[1])}`,d:"Seven Deadly Sins on the menu. Tonight's lineup on @ViceWorcester.",s:h[0]}:null]));
+const PROGRAM = Object.fromEntries(Object.entries(HOURS).map(([d,h])=>[d,h?{t:`Open ${fmtHr(h[0])} to ${fmtHr(h[1])}`,d:"Seven Deadly Sins on the menu. Tonight's lineup is posted on Instagram at @ViceWorcester.",s:h[0]}:null]));
 // Events by night (YYYY-MM-DD -> list). Filled from assets/events.json, which is built from
 // VICE's Google Calendar. If that file can't load, the week shows the regular hours.
 let EVENTS = {}, CLOSED = new Set();
 const dkey=(n,i)=>{const t=new Date(Date.UTC(n.y,n.mo-1,n.d+i));return `${t.getUTCFullYear()}-${pad2(t.getUTCMonth()+1)}-${pad2(t.getUTCDate())}`;};
 const hoursOn=(n,i)=>CLOSED.has(dkey(n,i))?null:HOURS[((n.wd+i)%7+7)%7];
+const linkIG=t=>escH(t).replace(/@ViceWorcester/gi,'<a class="ig" href="https://www.instagram.com/viceworcester/" target="_blank" rel="noopener">@ViceWorcester</a>');
 const escH=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtT=h=>{const m=Math.round((h%1)*60);const b=fmtHr(Math.floor(h));return m?b.replace(" ",":"+pad2(m)+" "):b;};
 function loadEvents(){
@@ -350,7 +351,7 @@ function paintWeek(){
     else if(ev) ev={...ev,e:HOURS[wd][1]};
     const r=document.createElement("div"); r.className="row"+(i===0?" today":"")+(ev?"":" closed");
     r.innerHTML=`<div class="day">${i===0?"Tonight":DAYNAMES[wd].slice(0,3)}<b>${d}</b>${mon}</div>
-      <div><h3>${ev?escH(ev.t):"Closed"}${i===0&&ev?'<span class="tonight-badge">Tonight</span>':''}</h3><p>${ev?escH(ev.d):"Even vices need a night off."}</p></div>
+      <div><h3>${ev?escH(ev.t):"Closed"}${i===0&&ev?'<span class="tonight-badge">Tonight</span>':''}</h3><p>${ev?linkIG(ev.d):"Even vices need a night off."}</p></div>
       <div class="cal-wrap">${ev?`<button class="cal" aria-expanded="false">+ Calendar</button><div class="cal-menu" hidden><a class="g" target="_blank" rel="noopener">Google Calendar</a><button class="i">Apple / Outlook</button></div>`:""}</div>`;
     if(ev){
       const title=sp&&sp.length?`${ev.t} at VICE`:"Night out at VICE", desc=`${ev.t}. ${ev.d}`;
