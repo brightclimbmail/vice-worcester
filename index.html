@@ -76,7 +76,7 @@
 <section class="week" id="week">
   <div class="eyebrow">This week at VICE</div>
   <h2 class="h2 wide">Plan the<br>damage.</h2>
-  <p class="lede">Doors open at 5, six nights a week. Follow <a class="ig" href="https://www.instagram.com/viceworcester/" target="_blank" rel="noopener">@ViceWorcester</a> on Instagram for each night's lineup, and tap to put a night in your calendar.</p>
+  <p class="lede">Doors open at 5, six nights a week. Follow <a class="ig" href="https://www.instagram.com/viceworcester/" target="_blank" rel="noopener">@ViceWorcester</a> for event updates, and tap to put a night in your calendar.</p>
   <div class="rows" id="rows"></div>
 </section>
 
@@ -224,7 +224,7 @@ const fmtHr=h=>{h=h%24;return h===0?"12 AM":h===12?"12 PM":h>12?`${h-12} PM`:`${
 const DAYNAMES=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 // Sample weekly programming (replace with VICE's real lineup)
 // Real nights only: built from the opening hours. Add named events here when VICE confirms them.
-const PROGRAM = Object.fromEntries(Object.entries(HOURS).map(([d,h])=>[d,h?{t:`Open ${fmtHr(h[0])} to ${fmtHr(h[1])}`,d:"Seven Deadly Sins on the menu. Tonight's lineup is posted on Instagram at @ViceWorcester.",s:h[0]}:null]));
+const PROGRAM = Object.fromEntries(Object.entries(HOURS).map(([d,h])=>[d,h?{t:`Open ${fmtHr(h[0])} to ${fmtHr(h[1])}`,d:"Seven Deadly Sins on the menu. Check our Instagram @ViceWorcester for event updates.",s:h[0]}:null]));
 // Events by night (YYYY-MM-DD -> list). Filled from assets/events.json, which is built from
 // VICE's Google Calendar. If that file can't load, the week shows the regular hours.
 let EVENTS = {}, CLOSED = new Set();
